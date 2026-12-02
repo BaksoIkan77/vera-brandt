@@ -1,0 +1,108 @@
+name: Optimize uploaded images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/img/*.jpg"
+      - "assets/img/*.jpeg"
+      - "assets/img/*.png"
+      - "assets/img/*.JPG"
+      - "assets/img/*.JPEG"
+      - "assets/img/*.PNG"
+  workflow_dispatch:
+    inputs:
+      keep_originals:
+        description: Keep the original JPG/PNG files after conversion
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-images-main
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install --yes imagemagick
+
+      - name: Convert and resize images
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nocaseglob nullglob
+
+          sources=(assets/img/*.jpg assets/img/*.jpeg assets/img/*.png)
+          if ((${#sources[@]} == 0)); then
+            echo "No JPG or PNG files found."
+            exit 0
+          fi
+
+          declare -A targets=()
+          keep_originals="${{ github.event_name == 'workflow_dispatch' && inputs.keep_originals || false }}"
+
+          for source in "${sources[@]}"; do
+            [[ -f "$source" ]] || continue
+            target="${source%.*}.webp"
+            filename="$(basename "$source")"
+            stem="${filename%.*}"
+            stem="${stem,,}"
+
+            if [[ -n "${targets[$target]:-}" ]]; then
+              echo "::error::${source} and ${targets[$target]} produce the same WebP filename."
+              exit 1
+            fi
+            targets[$target]="$source"
+
+            case "$stem" in
+              hero|closing|outfit-campus|outfit-formal|outfit-private)
+                dimensions="1299x2304"
+                ;;
+              tattoo)
+                dimensions="1800x1200"
+                ;;
+              incident)
+                dimensions="1920x1080"
+                ;;
+              *)
+                dimensions="1920x2304"
+                ;;
+            esac
+
+            echo "Optimizing $source -> $target (maximum $dimensions, quality 82)"
+            convert "$source" \
+              -auto-orient \
+              -strip \
+              -resize "${dimensions}>" \
+              -quality 82 \
+              -define webp:method=6 \
+              "$target"
+
+            if [[ "$keep_originals" != "true" ]]; then
+              rm "$source"
+            fi
+          done
+
+      - name: Commit optimized WebP images
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add --all assets/img
+          if git diff --cached --quiet; then
+            echo "No image changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Optimize uploaded images as WebP"
+          git push
