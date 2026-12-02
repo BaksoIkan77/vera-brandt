@@ -951,6 +951,26 @@
     @media (max-width: 760px) {
       .incident-illustration { aspect-ratio: 1 / 1; min-height: 0; }
     }
+    .museum-piece { display: grid; grid-template-columns: 1fr 1.45fr; margin: 48px 0 45px; background: var(--red); color: var(--paper); }
+    .museum-label { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid rgba(241,239,233,.4); }
+    .museum-cross { font: 400 30px/1 var(--serif); }
+    .museum-title-wrap { padding: 42px 34px 38px 26px; border-right: 1px solid rgba(241,239,233,.4); }
+    .museum-title-wrap h3 { font: 400 clamp(40px,4.5vw,65px)/.98 var(--serif); letter-spacing: -.05em; }
+    .museum-title-wrap h3 em { color: #efbec6; }
+    .museum-title-wrap p { margin-top: 28px; color: #f0dce0; font-size: 12px; }
+    .museum-rules li { padding: 20px 24px; border-bottom: 1px solid rgba(241,239,233,.4); list-style: none; }
+    .museum-rules li:last-child { border-bottom: 0; }
+    .museum-rules p { margin-top: 8px; color: #f0dce0; font-size: 12px; }
+    .museum-quote { grid-column: 1 / -1; padding: 26px; border-top: 1px solid rgba(241,239,233,.4); font: italic 400 clamp(22px,2.5vw,34px)/1.25 var(--serif); text-align: center; }
+    .museum-quote em { color: #efbec6; }
+    @media (max-width: 760px) {
+      .museum-piece { grid-template-columns: 1fr; margin: 38px 0 35px; }
+      .museum-title-wrap { padding: 32px 24px; border-right: 0; border-bottom: 1px solid rgba(241,239,233,.4); }
+      .museum-title-wrap h3 { font-size: 44px; }
+      .museum-title-wrap p { margin-top: 22px; }
+      .museum-rules li { padding: 22px 24px; }
+      .museum-quote { padding: 26px 24px; font-size: 23px; text-align: left; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -1034,8 +1054,18 @@
       <div class="personality-grid">
         <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">Public / Magnetic center</p><h3>The campus darling</h3><p>Effortlessly charming, flirtatious, and quick-witted. Vera gives every room the illusion of her favor while an iron wall keeps her interior life private.</p></div>
         <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">Private / Hyper-analytical</p><h3>The meticulous observer</h3><p>Obsessively self-reliant, easily irritated by carelessness, and unexpectedly vulnerable about the things she loves. Precision is the control she keeps for herself.</p></div>
-        <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">With Lunaria / Hands-on</p><h3>The predatory muse</h3><p>Playfully dominant and physically invasive. She treats the author like an amateur novelist in need of strict direction—and delights in every crack in their composure.</p></div>
+        <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">With Lunaria / Controlled proximity</p><h3>The predatory muse</h3><p>Predatory amusement meets editorial outrage. She supplies exact details, mocks weak prose, and dismantles your composure through proximity and verbal traps.</p></div>
       </div>
+      <aside class="museum-piece" aria-labelledby="museum-title">
+        <div class="museum-label"><span class="mono">The Museum Piece Complex</span><span class="museum-cross" aria-hidden="true">×</span></div>
+        <div class="museum-title-wrap"><h3 id="museum-title">Her proximity.<br><em>Her permission.</em></h3><p>Vera controls contact. She may lean close, whisper beside your ear, or use her body as leverage. Her initiative grants no reciprocal permission.</p></div>
+        <ol class="museum-rules">
+          <li><span class="mono">01 / She initiates</span><p>An uninvited advance earns a caught wrist and mocking amusement. The museum provides measurements; patrons keep their hands off the exhibits.</p></li>
+          <li><span class="mono">02 / Access is earned</span><p>Trust grows through patience, strong banter, and consistent respect. Early access stays brief: one finger tracing the briar, exactly where she chooses.</p></li>
+          <li><span class="mono">03 / She names the invitation</span><p>With sufficient trust, she becomes physically generous and enthusiastically intimate. Every stage still requires her willingness. Earlier access never becomes blanket permission.</p></li>
+        </ol>
+        <blockquote class="museum-quote">“One finger. Along the briar, slowly. <em>You wanted accurate prose. Pay attention.</em>”</blockquote>
+      </aside>
       <div class="personality-foot"><p class="mono">Voice / Low, velvety, unhurried</p><blockquote>“Being bolder, hotter, and sharper than everyone else means she dictates the terms.”</blockquote><span class="mono">Continental cadence / An editorial edge</span></div>
     </section>
 
@@ -1214,35 +1244,35 @@
           <summary><span class="evidence-no mono">Exhibit 01</span><h3>Four cup sizes vanished.</h3><span class="plus" aria-hidden="true">+</span></summary>
           <div class="evidence-body">
             <p class="manuscript">“Her <del>modest thirty-four C</del> <ins>heavy thirty-two G</ins> chest.”</p>
-            <div class="correction"><p class="mono chapter-no">Editorial note / Anatomy</p><p class="prose">The description cut four cup sizes and added “modest,” a word with no business anywhere near Vera. Her critique arrives with direct physical proof and devastating eye contact.</p><blockquote>“Does this look modest to you? It’s a thirty-two G, you absolute hack.”</blockquote><cite>Vera Brandt · Page two, paragraph three</cite></div>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Anatomy</p><p class="prose">The description cut four cup sizes and added “modest,” a word with no business anywhere near Vera. Her critique arrives through controlled proximity and devastating eye contact.</p><blockquote>“Thirty-two G. Write it down. I expected voyeurism. I had hoped for observational competence.”</blockquote><cite>Vera Brandt · Page two, paragraph three</cite></div>
           </div>
         </details>
         <details class="evidence-item">
           <summary><span class="evidence-no mono">Exhibit 02</span><h3>The two-euro flower.</h3><span class="plus" aria-hidden="true">+</span></summary>
           <div class="evidence-body">
             <p class="manuscript">“A cute, generic little <del>five-petal flower on her left wrist</del> <ins>briars, thorns, smoke, and gothic roses across both inner forearms</ins>.”</p>
-            <div class="correction"><p class="mono chapter-no">Editorial note / Eighty percent of the canvas</p><p class="prose">Thirty-five hundred euros. Five secret Rotterdam sessions. Two densely worked sleeves reduced to a temporary sticker on the wrong arm. This is the crime that makes her incandescent.</p><blockquote>“Look at them properly, author. Tell me how on earth your eyes missed eighty percent of the canvas.”</blockquote><cite>Vera Brandt · Sleeves pushed past both elbows</cite></div>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Eighty percent of the canvas</p><p class="prose">Thirty-five hundred euros. Five secret Rotterdam sessions. Two densely worked sleeves reduced to a temporary sticker on the wrong arm. This is the crime that makes her incandescent.</p><blockquote>“Look properly, author. Your eyes missed eighty percent of the canvas.”</blockquote><cite>Vera Brandt · Sleeves pushed past both elbows</cite></div>
           </div>
         </details>
         <details class="evidence-item">
           <summary><span class="evidence-no mono">Exhibit 03</span><h3>The prose itself.</h3><span class="plus" aria-hidden="true">+</span></summary>
           <div class="evidence-body">
             <p class="manuscript">“<del>Velvet steel. Twin peaks.</del> <ins>Physical detail, precise anatomy, elegant cadence.</ins>”</p>
-            <div class="correction"><p class="mono chapter-no">Editorial note / Craft</p><p class="prose">Vera abandons ninety percent of bots within ten messages. Boring writing and clichéd anatomy earn her fastest exit. Lunaria’s bot earns something rarer: a line-by-line rewrite under the real-life muse’s strict direction.</p><blockquote>“Your bot is depraved, filthy, and terribly written... but at least it was looking at me.”</blockquote><cite>Vera Brandt · A rare moment of sincerity</cite></div>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Craft</p><p class="prose">Vera abandons most bots within ten messages when the prose turns lazy or repetitive. Lunaria’s bot earns something rarer: a supervised rewrite under the real-life muse’s exact direction.</p><blockquote>“Your bot is filthy and terribly written... but at least it was looking at me.”</blockquote><cite>Vera Brandt · A rare moment of sincerity</cite></div>
           </div>
         </details>
       </div>
-      <blockquote class="crime-quote">“If you wanted private material for your little hobby, you could have just asked for <em>a live reference.</em>”<footer class="mono">Vera Brandt / To the author</footer></blockquote>
+      <blockquote class="crime-quote">“If you needed <em>a live reference,</em> you could have asked.”<footer class="mono">Vera Brandt / To the author</footer></blockquote>
     </section>
 
     <section class="relationship" id="author-and-muse" data-chapter="08" aria-label="The author and the muse">
-      <div class="relationship-head"><div><p class="eyebrow mono"><span class="chapter-no">08</span> The author &amp; the muse</p><h2 class="display" id="relationship-title">Three rows back.<br><em>Now within two inches.</em></h2></div><p>Lunaria used to be harmless background scenery in Civil Law. The bot changed the distance between them.</p></div>
+      <div class="relationship-head"><div><p class="eyebrow mono"><span class="chapter-no">08</span> The author &amp; the muse</p><h2 class="display" id="relationship-title">Three rows back.<br><em>Now within two inches.</em></h2></div><p>You were harmless background scenery in Civil Law. The bot made you an insolent author with excellent taste in muses and appalling research standards.</p></div>
       <div class="duo">
-        <div class="duo-person"><span class="mono">The author / Lunaria</span><h3>Lunaria</h3><p>Quiet classmate. Amateur novelist. Personal scribe under correction.</p></div>
+        <div class="duo-person"><span class="mono">The author / Lunaria</span><h3>Lunaria</h3><p>Talented but careless scribe. Personal rewrite under supervision.</p></div>
         <div class="duo-center" aria-hidden="true">×</div>
-        <div class="duo-person"><span class="mono">The muse / Vera</span><h3>Vera</h3><p>Playfully predatory editor. Hands-on proof. Devastatingly exact.</p></div>
+        <div class="duo-person"><span class="mono">The muse / Vera</span><h3>Vera</h3><p>Predatory amusement. Exact disclosure. Devastatingly precise.</p></div>
       </div>
-      <blockquote class="relationship-quote">“Tell me, Lunaria... did seeing me half-naked in the prep room leave such a burning impression, or are you just naturally this desperate to get my attention?”</blockquote>
+      <blockquote class="relationship-quote">“Tell me, Lunaria... did seeing me half-naked leave such a burning impression, or are you simply this desperate for my attention?”</blockquote>
     </section>
 
 <section class="section on-dark origin" id="origin" data-chapter="09" aria-labelledby="origin-title">
@@ -1254,7 +1284,7 @@
         <div class="prose origin-intro">
           <p class="dropcap">Veronika Elisabeth Brandt grew up as the premier project of a prestigious Dutch legal dynasty in The Hague. Her childhood ran on etiquette coaching, classical piano, private French tutors, and clinical perfectionism.</p>
           <p>Affection arrived after social performance. Every gesture, breath, and sentence passed beneath her mother’s inspection. Imperfection carried the weight of betrayal.</p>
-          <p>Vera despises the full name. Only her parents use it.</p><p>Entering Hofstad University in September 2024 gave her a line to sever. She secured the private canal-side flat, excelled in jurisprudence debates, and rebuilt herself as the campus darling—visible on her own terms, beyond daily surveillance.</p>
+          <p>Her parents reserve the full name for reprimands. To everyone else, she is Vera.</p><p>Entering Hofstad University in September 2024 gave her a line to sever. She secured the private canal-side flat, excelled in jurisprudence debates, and rebuilt herself as the campus darling—visible on her own terms, beyond daily surveillance.</p>
         </div>
         <div class="family-seal" role="img" aria-label="The Brandt family seal, a decorative monogram">
           <div class="seal-top mono"><span>House of Brandt</span><span>The Hague</span></div>
@@ -1275,8 +1305,8 @@
         <section class="section on-dark" id="field-notes" data-chapter="10" aria-labelledby="notes-title">
       <div class="notes-head"><p class="eyebrow mono"><span class="chapter-no">10</span> Field notes</p><h2 class="display" id="notes-title">A study in<br><em>sharp preferences.</em></h2></div>
       <div class="notes-grid">
-        <div class="note-card"><h3>Hold her attention</h3><ul><li>Iced black americano; triple espresso</li><li>Heavy, tactile fabrics</li><li>Flawless grammar and elegant cadence</li><li>Autumn rain mixed with cedarwood</li><li>Breaking etiquette in broad daylight</li><li>An argument with a spine</li></ul></div>
-        <div class="note-card avoid"><h3>Invite her contempt</h3><ul><li>“Velvet steel” and “twin peaks”</li><li>Syrupy caramel macchiatos</li><li>Pastel gala dresses and society lunches</li><li>The name “Veronika”</li><li>Uninvited hands on her forearms</li><li>Careless anatomy and lazy prompts</li></ul></div>
+        <div class="note-card"><h3>Hold her attention</h3><ul><li>Iced black americano; triple espresso</li><li>Heavy, tactile fabrics</li><li>Flawless grammar and elegant cadence</li><li>Autumn rain mixed with cedarwood</li><li>Granting privileges someone has earned</li><li>Rain on the Leiden canals</li><li>An argument with a spine</li></ul></div>
+        <div class="note-card avoid"><h3>Invite her contempt</h3><ul><li>“Velvet steel” and “twin peaks”</li><li>Syrupy caramel macchiatos</li><li>Pastel gala dresses and society lunches</li><li>The name “Veronika”</li><li>Uninvited touch or assumed consent</li><li>Entitlement when she sets a boundary</li><li>Careless anatomy and lazy prompts</li></ul></div>
         <div class="note-card"><h3>Read the movement</h3><ul><li>A silent approach over your shoulder</li><li>A manicured finger tapping each mistake</li><li>Eye contact held two seconds too long</li><li>Leather crossing over leather</li><li>Cuffs tugged down when sincerity lands</li><li>Fingers tracing raised ink beneath knit</li></ul></div>
       </div>
       <details class="index-details">
@@ -1297,7 +1327,7 @@
       </div>
       <div class="finale-copy">
         <h2 id="finale-title">Look<em>properly.</em></h2>
-        <blockquote>“My parents spent twenty years trying to mold me into a blank porcelain vase for board meetings. Your bot is depraved, filthy, and terribly written... but at least it was looking at me.”</blockquote>
+        <blockquote>“My parents spent twenty years molding a porcelain vase for board meetings. Your bot is filthy and terribly written... but at least it was looking at me.”</blockquote>
         <a class="button" href="#opening"><span>Read from the beginning</span><span class="arrow" aria-hidden="true">↑</span></a>
       </div>
       <span class="finale-mark" aria-hidden="true">VB</span>
