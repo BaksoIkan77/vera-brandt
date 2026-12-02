@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <!--
   IMAGE UPLOAD MANIFEST — Vera Brandt
   Upload these seven WebP files to: assets/img/
@@ -24,6 +25,1361 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f1efe9;
+      --paper-bright: #faf9f5;
+      --ink: #141215;
+      --muted: #686267;
+      --red: #a31632;
+      --red-dark: #741025;
+      --line: rgba(20, 18, 21, .2);
+      --light-line: rgba(241, 239, 233, .22);
+      --serif: "Bodoni Moda", Didot, "Times New Roman", serif;
+      --sans: "Manrope", Arial, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+      --gutter: clamp(20px, 4.2vw, 72px);
+      --header: 72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    ::selection { color: var(--paper); background: var(--red); }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 5px;
+    }
+    h1, h2, h3, p, figure, blockquote { margin: 0; }
+    h1, h2, h3 { font-weight: 400; }
+    ul, ol, dl, dd { margin: 0; padding: 0; }
+    svg { display: block; }
+    [hidden] { display: none !important; }
+    .skip-link {
+      position: fixed;
+      z-index: 200;
+      top: 10px;
+      left: 10px;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .mono {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 12px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .chapter-no { color: var(--red); }
+    .on-dark .chapter-no, .red-section .chapter-no { color: var(--paper); }
+    .display {
+      font-family: var(--serif);
+      font-size: clamp(50px, 7.4vw, 116px);
+      line-height: .93;
+      letter-spacing: -.065em;
+    }
+    .display em { font-weight: 400; }
+    .section {
+      position: relative;
+      padding: clamp(92px, 10vw, 160px) var(--gutter);
+      isolation: isolate;
+    }
+    .on-dark { background: var(--ink); color: var(--paper); }
+    .red-section { background: var(--red); color: var(--paper); }
+    .prose { max-width: 59ch; color: var(--muted); }
+    .on-dark .prose { color: #bcb6b8; }
+    .prose p + p { margin-top: 1.25em; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 0 18px;
+      border: 1px solid currentColor;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .25s, background-color .25s, transform .25s;
+    }
+    .button:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+    .button.light:hover { background: var(--paper); color: var(--ink); }
+    .button .arrow { font-size: 18px; line-height: 1; }
+    .rule { height: 1px; background: var(--line); }
+    .on-dark .rule { background: var(--light-line); }
+
+    /* Navigation */
+    .progress {
+      position: fixed;
+      z-index: 130;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      pointer-events: none;
+    }
+    .progress span { display: block; width: 100%; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--header);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 var(--gutter);
+      border-bottom: 1px solid transparent;
+      transition: background-color .25s, border-color .25s;
+    }
+    .site-header.scrolled { background: rgba(241, 239, 233, .94); border-color: var(--line); backdrop-filter: blur(14px); }
+    .brand { display: flex; align-items: center; gap: 12px; width: fit-content; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+    }
+    .brand-text { line-height: 1.25; }
+    .brand-text strong { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .brand-text small { display: block; color: var(--muted); font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .desktop-nav { display: flex; gap: clamp(20px, 2.6vw, 44px); }
+    .desktop-nav a {
+      position: relative;
+      padding: 12px 0;
+      font: 9px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 7px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .25s;
+    }
+    .desktop-nav a:hover::after, .desktop-nav a.active::after { transform: scaleX(1); transform-origin: left; }
+    .header-index { justify-self: end; display: flex; gap: 8px; align-items: center; }
+    .header-index .slash { color: var(--red); }
+    .menu-toggle { display: none; border: 0; background: transparent; cursor: pointer; }
+    .mobile-menu { display: none; }
+
+    /* Portrait system: source artwork ratio, 1299 / 2304 */
+    .art-slot {
+      position: relative;
+      aspect-ratio: 1299 / 2304;
+      overflow: hidden;
+      background: #d8d3cd;
+      color: var(--ink);
+      isolation: isolate;
+    }
+    .art-slot::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), rgba(20,18,21,.09) 25%);
+    }
+    .art-slot .slot-top { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 10px; }
+    .art-slot .slot-bottom { position: absolute; bottom: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+    .art-slot .slot-v {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-family: var(--serif);
+      font-size: clamp(170px, 24vw, 340px);
+      font-style: italic;
+      line-height: 1;
+      color: rgba(20, 18, 21, .12);
+      transform: translate(-54%, -52%);
+    }
+    .art-slot .slot-cross { position: absolute; width: 22px; height: 22px; }
+    .art-slot .slot-cross::before, .art-slot .slot-cross::after { content: ""; position: absolute; background: currentColor; }
+    .art-slot .slot-cross::before { left: 10px; top: 0; width: 1px; height: 22px; }
+    .art-slot .slot-cross::after { left: 0; top: 10px; width: 22px; height: 1px; }
+    .art-slot.dark-slot { background: #242024; color: var(--paper); }
+    .art-slot.red-slot { background: var(--red-dark); color: var(--paper); }
+    .art-slot.dark-slot::before, .art-slot.red-slot::before { background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), rgba(241,239,233,.09) 25%); }
+    .art-slot .ornament { position: absolute; inset: 12% -30% auto; width: 150%; opacity: .28; }
+
+    /* 01 — Hero */
+    .hero {
+      position: relative;
+      min-height: max(780px, 100svh);
+      overflow: hidden;
+      padding: calc(var(--header) + 36px) var(--gutter) 34px;
+      background: var(--paper);
+      isolation: isolate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      right: 0;
+      top: 0;
+      width: 28%;
+      height: 100%;
+      background: #e6e2dc;
+    }
+    .hero-kicker { position: relative; z-index: 4; display: flex; justify-content: space-between; padding-top: 10px; }
+    .hero-kicker .coordinates { color: var(--muted); text-align: right; }
+    .hero h1 {
+      position: absolute;
+      z-index: -1;
+      top: 16%;
+      left: calc(var(--gutter) - .055em);
+      font-family: var(--serif);
+      font-size: clamp(120px, 20.5vw, 330px);
+      font-weight: 500;
+      line-height: .75;
+      letter-spacing: -.095em;
+      white-space: nowrap;
+    }
+    .hero h1 .sr-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .hero-word { position: relative; }
+    .hero-word::after { content: ""; position: absolute; top: 53%; left: -1%; width: 102%; height: 2px; background: var(--red); transform: rotate(-2deg); }
+    .hero-surname {
+      position: absolute;
+      z-index: 3;
+      top: 19%;
+      right: 1.5vw;
+      color: var(--red);
+      font: 500 clamp(50px, 6.4vw, 100px)/.8 var(--serif);
+      letter-spacing: -.06em;
+      writing-mode: vertical-rl;
+    }
+    .hero-art-wrap {
+      position: absolute;
+      z-index: 1;
+      top: 18%;
+      left: 49%;
+      width: min(28vw, 390px);
+      transform: translateX(-50%);
+    }
+    .hero-art-wrap::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 7%;
+      left: -17%;
+      width: 78%;
+      aspect-ratio: 1;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    .hero-art-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: -12px;
+      border: 1px solid rgba(20,18,21,.35);
+      pointer-events: none;
+    }
+    .hero-art { box-shadow: 0 24px 60px rgba(20, 18, 21, .13); }
+    .hero-art .slot-v { font-size: clamp(180px, 22vw, 310px); }
+    .hero-side-note {
+      position: absolute;
+      z-index: 4;
+      top: 48%;
+      left: calc(49% + min(14vw, 195px) + 28px);
+      width: 170px;
+    }
+    .hero-side-note p { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .hero-copy { position: absolute; z-index: 4; left: var(--gutter); bottom: 9%; width: min(27vw, 340px); }
+    .hero-copy .chapter-label { margin-bottom: 18px; color: var(--red); }
+    .hero-copy h2 { max-width: 320px; font: 400 clamp(26px, 2.5vw, 38px)/1.05 var(--serif); letter-spacing: -.035em; }
+    .hero-copy h2 em { color: var(--red); }
+    .hero-copy p { max-width: 310px; margin-top: 15px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .hero-copy .button { margin-top: 24px; }
+    .hero-foot { position: absolute; bottom: 28px; left: 51%; right: var(--gutter); display: flex; justify-content: space-between; align-items: center; }
+    .scroll-cue { display: flex; gap: 12px; align-items: center; }
+    .scroll-cue span:last-child { width: 45px; height: 1px; background: var(--ink); position: relative; overflow: hidden; }
+    .hero-stamp {
+      position: absolute;
+      z-index: 4;
+      right: 8%;
+      bottom: 13%;
+      width: 90px;
+      height: 90px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      text-align: center;
+      transform: rotate(12deg);
+    }
+    .hero-stamp::before { content: "✦"; position: absolute; top: -9px; padding: 0 5px; background: var(--paper); }
+    .hero-enter { animation: hero-in .9s cubic-bezier(.22,.75,.25,1) both; }
+    .hero-art-wrap.hero-enter { animation-name: portrait-in; animation-delay: .12s; }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes portrait-in { from { opacity: 0; transform: translate(-50%, 28px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+    /* Manifesto strip */
+    .manifesto {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 40px;
+      align-items: start;
+      padding: 52px var(--gutter) 58px;
+      background: var(--red);
+      color: var(--paper);
+      overflow: hidden;
+    }
+    .manifesto blockquote { max-width: 1000px; font: 400 clamp(29px, 3.4vw, 51px)/1.1 var(--serif); letter-spacing: -.04em; }
+    .manifesto blockquote em { color: #efbec6; }
+    .manifesto .asterisk { position: absolute; right: 2%; bottom: -60px; font: 180px/1 var(--serif); opacity: .16; }
+
+    /* 02 — Origin */
+    .origin { overflow: hidden; }
+    .origin::before {
+      content: "20";
+      position: absolute;
+      z-index: -1;
+      right: -2vw;
+      top: 2%;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(241,239,233,.11);
+      font: 400 clamp(280px, 42vw, 650px)/.8 var(--serif);
+      letter-spacing: -.12em;
+    }
+    .origin-head { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; align-items: start; margin-bottom: clamp(70px, 8vw, 120px); }
+    .origin-head .display { max-width: 850px; }
+    .origin-head .display em { color: #c8576c; }
+    .origin-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: clamp(34px, 5vw, 84px); align-items: start; }
+    .origin-intro { padding-top: 8px; }
+    .origin-intro .dropcap::first-letter { float: left; margin: 5px 12px 0 0; color: var(--paper); font: 400 78px/.72 var(--serif); }
+    .family-seal { position: relative; min-height: 390px; display: grid; place-items: center; border: 1px solid var(--light-line); }
+    .family-seal::before, .family-seal::after { content: ""; position: absolute; border: 1px solid var(--light-line); border-radius: 50%; }
+    .family-seal::before { width: 78%; aspect-ratio: 1; }
+    .family-seal::after { width: 61%; aspect-ratio: 1; }
+    .family-seal .seal-letter { color: var(--red); font: italic 400 160px/1 var(--serif); }
+    .family-seal .seal-top, .family-seal .seal-bottom { position: absolute; left: 18px; right: 18px; display: flex; justify-content: space-between; }
+    .family-seal .seal-top { top: 18px; }
+    .family-seal .seal-bottom { bottom: 18px; }
+    .family-list { border-top: 1px solid var(--light-line); }
+    .family-list dt { padding-top: 18px; color: #a8a1a4; }
+    .family-list dd { padding: 7px 0 20px; border-bottom: 1px solid var(--light-line); font: 400 22px/1.25 var(--serif); }
+    .family-list dd span { display: block; margin-top: 7px; color: #bcb6b8; font: 11px/1.7 var(--sans); }
+    .origin-note { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; margin-top: 100px; padding-top: 26px; border-top: 1px solid var(--light-line); }
+    .origin-note p { max-width: 780px; font: 400 clamp(24px, 2.6vw, 38px)/1.3 var(--serif); }
+
+    /* 03 — Ink */
+    .ink-section { overflow: hidden; }
+    .ink-section::before {
+      content: "RECLAIMED";
+      position: absolute;
+      z-index: -1;
+      top: 30px;
+      left: -.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(163,22,50,.18);
+      font: 500 clamp(100px, 16.2vw, 250px)/1 var(--sans);
+      letter-spacing: -.085em;
+      white-space: nowrap;
+    }
+    .ink-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin: 60px 0 80px; }
+    .ink-head .display em { color: var(--red); }
+    .ink-head .prose { justify-self: end; max-width: 440px; }
+    .ink-story { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(50px, 8vw, 130px); align-items: center; }
+    .ink-stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 46px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .ink-stat { min-height: 132px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ink-stat strong { display: block; color: var(--red); font: 400 clamp(38px, 4.5vw, 66px)/1 var(--serif); letter-spacing: -.06em; }
+    .ink-stat span { display: block; margin-top: 10px; color: var(--muted); }
+    .ink-quote { margin-top: 38px; padding-left: 20px; border-left: 3px solid var(--red); font: italic 400 22px/1.4 var(--serif); }
+    .ink-canvas { position: relative; min-height: 620px; overflow: hidden; background: var(--ink); color: var(--paper); }
+    .ink-canvas svg { position: absolute; width: 115%; height: 115%; left: -8%; top: -8%; }
+    .ink-canvas .canvas-label { position: absolute; z-index: 2; left: 24px; right: 24px; display: flex; justify-content: space-between; }
+    .ink-canvas .top { top: 22px; }
+    .ink-canvas .bottom { bottom: 22px; }
+    .ink-canvas .red-orbit { position: absolute; right: -10%; top: 14%; width: 55%; aspect-ratio: 1; border-radius: 50%; background: var(--red); mix-blend-mode: screen; opacity: .7; }
+
+    /* 04 — Wardrobe */
+    .wardrobe { padding-bottom: 0; }
+    .wardrobe-head { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 56px; }
+    .wardrobe-head .display { margin-top: 28px; }
+    .wardrobe-head .display em { color: #c8576c; }
+    .wardrobe-head > p { max-width: 290px; color: #bcb6b8; font-size: 12px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--light-line); border-bottom: 1px solid var(--light-line); }
+    .tab {
+      position: relative;
+      min-height: 76px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding: 0 22px;
+      border: 0;
+      border-right: 1px solid var(--light-line);
+      background: transparent;
+      color: #bcb6b8;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tab:last-child { border-right: 0; }
+    .tab .tab-no { color: #aaa3a7; }
+    .tab .tab-name { font: 400 22px var(--serif); }
+    .tab::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; background: var(--red); transform: scaleX(0); transition: transform .25s; }
+    .tab[aria-selected="true"] { color: var(--paper); background: var(--ink); }
+    .tab[aria-selected="true"]::after { transform: scaleX(1); }
+    .tab-panel { display: grid; grid-template-columns: .85fr 1.15fr; min-height: 720px; }
+    .wardrobe-copy { position: relative; padding: clamp(60px, 7vw, 110px) clamp(30px, 6vw, 96px) 90px 0; }
+    .wardrobe-copy .look-number { position: absolute; top: 30px; right: 5%; color: rgba(241,239,233,.06); font: 400 180px/1 var(--serif); }
+    .wardrobe-copy h3 { position: relative; max-width: 470px; font: 400 clamp(42px, 4.5vw, 68px)/1.02 var(--serif); letter-spacing: -.05em; }
+    .wardrobe-copy h3 em { color: #c8576c; }
+    .wardrobe-copy .look-subtitle { margin: 12px 0 34px; color: #d06479; }
+    .wardrobe-copy .prose { font-size: 14px; }
+    .look-details { margin-top: 40px; border-top: 1px solid var(--light-line); }
+    .look-details li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--light-line); list-style: none; font-size: 12px; }
+    .look-details li span:first-child { color: #888186; font: 9px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .wardrobe-art { position: relative; display: flex; justify-content: center; align-items: start; padding: 60px 0 0 8%; }
+    .wardrobe-art::before { content: ""; position: absolute; top: 10%; left: 0; width: 60%; height: 65%; background: var(--red); opacity: .85; }
+    .wardrobe-art .art-slot { width: min(100%, 390px); box-shadow: 22px 22px 0 rgba(241,239,233,.07); }
+    .wardrobe-caption { position: absolute; right: 0; bottom: 40px; writing-mode: vertical-rl; color: #888186; }
+
+    /* 05 — Crime scene */
+    .crime { background: var(--paper-bright); overflow: hidden; }
+    .crime::after { content: ""; position: absolute; z-index: -1; right: -11vw; top: 18%; width: 35vw; aspect-ratio: 1; border: 1px solid var(--red); border-radius: 50%; opacity: .3; }
+    .crime-top { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; }
+    .crime-title { position: relative; }
+    .crime-title .dear { margin-bottom: 18px; color: var(--red); }
+    .crime-title h2 { max-width: 1050px; font: 500 clamp(58px, 9vw, 138px)/.82 var(--sans); letter-spacing: -.075em; text-transform: uppercase; }
+    .crime-title h2 span { color: var(--red); font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; }
+    .crime-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 60px 0 80px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .crime-intro p { max-width: 570px; }
+    .crime-intro .verdict { justify-self: end; color: var(--red); font: italic 400 24px/1.3 var(--serif); }
+    .evidence { border-top: 2px solid var(--ink); }
+    .evidence-item { border-bottom: 1px solid var(--line); }
+    .evidence-item summary { min-height: 94px; display: grid; grid-template-columns: 70px 1fr auto; gap: 20px; align-items: center; cursor: pointer; list-style: none; }
+    .evidence-item summary::-webkit-details-marker { display: none; }
+    .evidence-item summary .evidence-no { color: var(--red); }
+    .evidence-item summary h3 { font: 400 clamp(24px, 2.4vw, 36px)/1.2 var(--serif); }
+    .evidence-item summary .plus { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 20px; transition: transform .25s; }
+    .evidence-item[open] summary .plus { transform: rotate(45deg); background: var(--red); color: var(--paper); }
+    .evidence-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); padding: 12px 0 48px 90px; }
+    .manuscript { padding: clamp(22px, 3vw, 38px); background: #eae6de; font: 400 clamp(20px, 2.1vw, 30px)/1.45 var(--serif); }
+    .manuscript del { color: #7c7478; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+    .manuscript ins { color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red); }
+    .correction .prose { font-size: 13px; }
+    .correction .red-note { margin-top: 20px; color: var(--red); }
+    .correction blockquote { margin-top: 24px; font: italic 400 19px/1.45 var(--serif); }
+    .correction cite { display: block; margin-top: 10px; color: var(--muted); font: normal 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .crime-quote { max-width: 960px; margin: 100px auto 0; text-align: center; font: 400 clamp(30px, 4vw, 58px)/1.15 var(--serif); letter-spacing: -.04em; }
+    .crime-quote em { color: var(--red); }
+    .crime-quote footer { margin-top: 22px; color: var(--muted); }
+
+    /* 06 — Midnight */
+    .midnight { overflow: hidden; }
+    .midnight::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 85% 30%, rgba(20,18,21,.22), transparent 38%); }
+    .midnight-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+    .midnight-head .display { margin-top: 24px; }
+    .midnight-head .display em { color: #f0bdc7; }
+    .midnight-head > p { max-width: 420px; justify-self: end; color: #f0dce0; }
+    .midnight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(50px, 8vw, 130px); align-items: center; margin-top: 80px; }
+    .phone-wrap { position: relative; display: flex; justify-content: center; padding: 30px; }
+    .phone-wrap::before { content: "7741"; position: absolute; left: -4%; top: 0; color: rgba(241,239,233,.09); font: 500 clamp(130px, 19vw, 280px)/1 var(--sans); letter-spacing: -.1em; }
+    .phone {
+      position: relative;
+      width: min(100%, 360px);
+      min-height: 580px;
+      padding: 22px;
+      border: 1px solid rgba(241,239,233,.4);
+      border-radius: 28px;
+      background: var(--ink);
+      box-shadow: 20px 30px 70px rgba(20,18,21,.25);
+      transform: rotate(-3deg);
+    }
+    .phone::before { content: ""; display: block; width: 70px; height: 5px; margin: -7px auto 28px; border-radius: 10px; background: #544c51; }
+    .phone-status { display: flex; justify-content: space-between; color: #bcb6b8; }
+    .profile { margin-top: 50px; text-align: center; }
+    .profile-avatar { width: 80px; height: 80px; display: grid; place-items: center; margin: auto; border: 1px solid #625a5f; border-radius: 50%; color: #c8576c; font: italic 38px var(--serif); }
+    .profile h3 { margin-top: 17px; font: 400 19px var(--mono); letter-spacing: -.04em; }
+    .profile p { margin-top: 6px; color: #a8a1a4; font-size: 11px; }
+    .reading-data { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 42px; background: #3b3538; border: 1px solid #3b3538; }
+    .reading-data div { padding: 20px 10px; background: var(--ink); text-align: center; }
+    .reading-data strong { display: block; font: 400 36px var(--serif); }
+    .reading-data span { color: #a8a1a4; font-size: 9px; }
+    .phone-note { margin-top: 35px; padding-top: 18px; border-top: 1px solid #3b3538; color: #bcb6b8; font: italic 16px/1.5 var(--serif); text-align: center; }
+    .midnight-copy .prose { color: #f0dce0; }
+    .midnight-copy h3 { margin-bottom: 24px; font: 400 clamp(34px, 4vw, 58px)/1.08 var(--serif); letter-spacing: -.04em; }
+    .midnight-list { margin-top: 45px; border-top: 1px solid rgba(241,239,233,.35); }
+    .midnight-list li { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid rgba(241,239,233,.35); list-style: none; }
+    .midnight-list li span:last-child { color: #f0bdc7; text-align: right; }
+
+    /* Relationship */
+    .relationship { padding: clamp(85px, 9vw, 140px) var(--gutter); background: var(--paper); }
+    .relationship-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 60px; }
+    .relationship-head .display { margin-top: 24px; font-size: clamp(46px, 6vw, 90px); }
+    .relationship-head .display em { color: var(--red); }
+    .relationship-head p { max-width: 350px; color: var(--muted); font-size: 12px; }
+    .duo { display: grid; grid-template-columns: 1fr 100px 1fr; align-items: stretch; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .duo-person { padding: 34px 0; }
+    .duo-person:last-child { text-align: right; }
+    .duo-person h3 { font: 400 clamp(45px, 6.5vw, 94px)/1 var(--serif); letter-spacing: -.06em; }
+    .duo-person p { margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .duo-person .mono { color: var(--red); }
+    .duo-center { display: grid; place-items: center; border-left: 1px solid var(--line); border-right: 1px solid var(--line); color: var(--red); font: italic 40px var(--serif); }
+    .relationship-quote { max-width: 880px; margin: 65px auto 0; text-align: center; font: italic 400 clamp(26px, 3vw, 43px)/1.25 var(--serif); }
+
+    /* 07 — Notes and finale */
+    .notes-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 70px; }
+    .notes-head .display em { color: #c8576c; }
+    .notes-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--light-line); border: 1px solid var(--light-line); }
+    .note-card { padding: clamp(26px, 3vw, 44px); background: var(--ink); }
+    .note-card h3 { margin-bottom: 30px; color: #c8576c; font: 400 30px var(--serif); }
+    .note-card li { position: relative; padding: 13px 0 13px 17px; border-bottom: 1px solid var(--light-line); color: #bcb6b8; list-style: none; font-size: 12px; }
+    .note-card li::before { content: "+"; position: absolute; left: 0; color: #c8576c; }
+    .note-card.avoid li::before { content: "×"; }
+    .note-card li:last-child { border-bottom: 0; }
+    .index-details { margin-top: 65px; border-top: 1px solid var(--light-line); border-bottom: 1px solid var(--light-line); }
+    .index-details summary { min-height: 90px; display: flex; justify-content: space-between; align-items: center; gap: 30px; cursor: pointer; list-style: none; }
+    .index-details summary::-webkit-details-marker { display: none; }
+    .index-details summary span:first-child { font: 400 28px var(--serif); }
+    .index-details summary span:last-child { color: #d06479; }
+    .index-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 15px 0 45px; }
+    .index-content dt { color: #888186; }
+    .index-content dd { margin-top: 6px; padding-bottom: 15px; border-bottom: 1px solid var(--light-line); color: #d6d0cf; font-size: 12px; }
+    .finale {
+      position: relative;
+      min-height: 850px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px var(--gutter) 80px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .finale .ghost { position: absolute; z-index: 0; left: -.04em; top: 5%; color: #e5e1da; font: 500 clamp(170px, 30vw, 470px)/.8 var(--serif); letter-spacing: -.1em; white-space: nowrap; }
+    .finale-art { position: absolute; z-index: 1; top: 9%; right: 10%; width: min(29vw, 400px); transform: rotate(3deg); }
+    .finale-art .art-slot { box-shadow: -24px 24px 0 var(--red); }
+    .finale-copy { position: relative; z-index: 2; max-width: 780px; }
+    .finale-copy h2 { font: 500 clamp(82px, 11vw, 170px)/.78 var(--sans); letter-spacing: -.08em; text-transform: uppercase; }
+    .finale-copy h2 em { display: block; color: var(--red); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .finale-copy blockquote { max-width: 620px; margin-top: 55px; padding-left: 22px; border-left: 2px solid var(--red); font: italic 400 clamp(22px, 2.6vw, 36px)/1.3 var(--serif); }
+    .finale-copy .button { margin-top: 42px; }
+    .finale-mark { position: absolute; right: var(--gutter); bottom: 40px; color: var(--red); font: italic 70px var(--serif); }
+    .site-footer { display: grid; grid-template-columns: 1fr auto 1fr; gap: 30px; align-items: center; padding: 28px var(--gutter); background: var(--ink); color: #a8a1a4; }
+    .site-footer a { justify-self: end; min-height: 32px; display: inline-flex; align-items: center; color: var(--paper); }
+    .site-footer .footer-center { text-align: center; }
+
+
+    .incident .chapter-no { color: var(--paper); }
+    .midnight.on-dark .midnight-head .display em,
+    .midnight.on-dark .midnight-copy h3 em { color: #d06479; }
+    .midnight.on-dark .midnight-head > p,
+    .midnight.on-dark .midnight-copy .prose { color: #bcb6b8; }
+    .midnight.on-dark .midnight-list li span:last-child { color: #d98b9c; }
+    .midnight.on-dark .phone { background: #1d191d; }
+    .midnight.on-dark .reading-data div { background: #1d191d; }
+    /* Personality — a controlled editorial spread */
+    .personality { background: var(--paper-bright); overflow: hidden; }
+    .personality-head { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; margin-bottom: 85px; }
+    .personality-head .display em { color: var(--red); }
+    .personality-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .persona-block { position: relative; min-height: 390px; padding: 35px 38px 35px 0; border-right: 1px solid var(--line); }
+    .persona-block + .persona-block { padding-left: 38px; }
+    .persona-block:last-child { border-right: 0; }
+    .persona-number { position: absolute; right: 18px; top: 8px; color: #e2ddd6; font: italic 130px var(--serif); }
+    .persona-block h3 { position: relative; max-width: 270px; margin: 50px 0 24px; font: 400 36px/1.08 var(--serif); letter-spacing: -.04em; }
+    .persona-block > p:last-child { position: relative; max-width: 340px; color: var(--muted); font-size: 13px; }
+    .personality-foot { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 30px; align-items: center; margin-top: 40px; }
+    .personality-foot blockquote { font: italic 400 23px/1.35 var(--serif); text-align: center; }
+    .personality-foot > span { text-align: right; color: var(--muted); }
+
+    .persona-block:nth-child(1) .persona-number::before { content: "I"; }
+    .persona-block:nth-child(2) .persona-number::before { content: "II"; }
+    .persona-block:nth-child(3) .persona-number::before { content: "III"; }
+
+    /* Incident I — a case file that opens into a full-width scene */
+    .incident { background: var(--red); color: var(--paper); overflow: hidden; }
+    .incident-top { display: flex; justify-content: space-between; gap: 30px; }
+    .incident-date { text-align: right; }
+    .incident-heading { margin: 70px 0 65px; }
+    .incident-heading > p { margin-bottom: 18px; }
+    .incident-heading h2 { max-width: 1100px; font: 500 clamp(64px,9.2vw,140px)/.82 var(--sans); letter-spacing: -.075em; text-transform: uppercase; }
+    .incident-heading h2 em { font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .incident-story { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(50px,10vw,150px); margin-bottom: 70px; }
+    .incident-prose { max-width: 650px; font: 400 clamp(21px,2.1vw,30px)/1.55 var(--serif); }
+    .incident-prose p + p { margin-top: 1em; }
+    .incident-aside { padding-top: 10px; }
+    .incident-aside ol { margin-top: 22px; border-top: 1px solid rgba(241,239,233,.45); }
+    .incident-aside li { display: flex; gap: 20px; padding: 15px 0; border-bottom: 1px solid rgba(241,239,233,.45); list-style: none; font-size: 12px; }
+    .incident-aside li span { color: #efb9c4; font: 9px var(--mono); }
+    .incident-illustration { position: relative; min-height: min(66vw,800px); overflow: hidden; background: var(--ink); border: 1px solid rgba(241,239,233,.35); }
+    .incident-illustration::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(241,239,233,.16); }
+    .incident-illustration::after { content: ""; position: absolute; width: 42%; aspect-ratio: 1; top: 15%; right: 8%; border-radius: 50%; background: var(--red-dark); }
+    .illustration-giant { position: absolute; left: 2%; top: 5%; color: #242024; font: 500 clamp(160px,26vw,390px)/1 var(--sans); letter-spacing: -.1em; }
+    .illustration-top, .illustration-bottom { position: absolute; z-index: 2; left: 25px; right: 25px; display: flex; justify-content: space-between; gap: 20px; }
+    .illustration-top { top: 22px; }.illustration-bottom { bottom: 22px; }
+    .illustration-center { position: absolute; z-index: 2; left: 12%; bottom: 17%; }
+    .illustration-center strong { display: block; margin-top: 14px; font: italic 400 clamp(45px,6vw,85px)/.95 var(--serif); }
+    .first-clue { display: grid; grid-template-columns: 1fr 2fr; gap: 45px; margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(241,239,233,.45); }
+    .first-clue p { max-width: 720px; color: #f1dce0; font-size: 13px; }
+    @media (min-width: 1600px) {
+      .hero-art-wrap { width: 410px; }
+      .hero-side-note { left: calc(49% + 233px); }
+      .hero-copy { width: 370px; }
+    }
+    @media (max-width: 1050px) {
+      :root { --gutter: 36px; }
+      .desktop-nav { gap: 20px; }
+      .hero-art-wrap { left: 55%; width: 32vw; }
+      .hero-side-note { display: none; }
+      .hero-copy { width: 31vw; }
+      .hero h1 { top: 18%; font-size: 21vw; }
+      .hero-surname { right: 2.5vw; }
+      .hero-stamp { right: 5%; width: 75px; height: 75px; }
+      .origin-grid { grid-template-columns: 1fr 1fr; }
+      .family-seal { min-height: 360px; }
+      .family-list { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+      .ink-story { gap: 50px; }
+      .ink-canvas { min-height: 540px; }
+      .tab-panel { grid-template-columns: 1fr 1fr; }
+      .wardrobe-art { padding-left: 0; }
+      .wardrobe-copy { padding-right: 40px; }
+      .evidence-body { padding-left: 0; }
+      .finale-art { right: 6%; width: 31vw; }
+      .finale-copy { max-width: 64%; }
+    }
+    @media (max-width: 760px) {
+      :root { --gutter: 22px; --header: 64px; }
+      html { scroll-padding-top: 70px; }
+      .mono { font-size: 9px; }
+      .section { padding-top: 88px; padding-bottom: 88px; }
+      .display { font-size: clamp(47px, 14.5vw, 72px); }
+      .site-header { grid-template-columns: 1fr auto; }
+      .desktop-nav, .header-index { display: none; }
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 48px;
+        min-height: 44px;
+        padding: 0;
+        font: 9px var(--mono);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .menu-icon { position: relative; width: 20px; height: 12px; border-top: 1px solid; border-bottom: 1px solid; }
+      .menu-toggle[aria-expanded="true"] .menu-icon { border-bottom-color: transparent; }
+      .menu-toggle[aria-expanded="true"] .menu-icon::before, .menu-toggle[aria-expanded="true"] .menu-icon::after { content: ""; position: absolute; top: 5px; left: 0; width: 20px; height: 1px; background: currentColor; }
+      .menu-toggle[aria-expanded="true"] .menu-icon::before { transform: rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: rotate(-45deg); }
+      .mobile-menu {
+        position: fixed;
+        z-index: 95;
+        inset: 0;
+        padding: 110px var(--gutter) 40px;
+        background: var(--paper);
+      }
+      .mobile-menu.open { display: flex; flex-direction: column; }
+      .mobile-menu a { display: grid; grid-template-columns: 40px 1fr; align-items: center; min-height: 65px; border-bottom: 1px solid var(--line); font: 400 28px var(--serif); }
+      .mobile-menu a span { color: var(--red); font: 9px var(--mono); }
+      .mobile-menu .menu-foot { margin-top: auto; color: var(--muted); }
+
+      .hero { min-height: 890px; padding-top: 88px; }
+      .hero::after { width: 38%; }
+      .hero-kicker .coordinates { display: none; }
+      .hero h1 { top: 121px; left: 15px; font-size: 29vw; }
+      .hero-surname { top: 180px; right: 10px; font-size: 13vw; }
+      .hero-art-wrap { top: 208px; left: 52%; width: 64vw; max-width: 285px; }
+      .hero-art-wrap::before { left: -20%; width: 85%; }
+      .hero-art-wrap::after { inset: -8px; }
+      .hero-art .slot-top, .hero-art .slot-bottom { left: 12px; right: 12px; }
+      .hero-art .slot-v { font-size: 52vw; }
+      .hero-copy { left: var(--gutter); bottom: 70px; width: calc(100% - 44px); }
+      .hero-copy .chapter-label { margin-bottom: 10px; }
+      .hero-copy h2 { max-width: 270px; font-size: 27px; }
+      .hero-copy p { display: none; }
+      .hero-copy .button { position: absolute; right: 0; bottom: 0; min-width: 48px; width: 48px; padding: 0; justify-content: center; }
+      .hero-copy .button .button-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .hero-foot { left: var(--gutter); right: auto; bottom: 25px; }
+      .hero-stamp { right: 23px; bottom: 24px; width: 58px; height: 58px; }
+      .hero-stamp .mono { font-size: 7px; }
+
+      .manifesto { grid-template-columns: 1fr; gap: 22px; padding-top: 40px; padding-bottom: 44px; }
+      .manifesto blockquote { font-size: 30px; }
+      .origin-head, .origin-note { grid-template-columns: 1fr; gap: 28px; }
+      .origin-head { margin-bottom: 52px; }
+      .origin-grid { grid-template-columns: 1fr; gap: 45px; }
+      .origin-intro { max-width: 540px; }
+      .family-seal { min-height: 360px; }
+      .family-list { grid-column: auto; grid-template-columns: 1fr; gap: 0; }
+      .origin-note { margin-top: 60px; }
+      .origin::before { top: 15%; }
+
+      .ink-section::before { top: 32px; font-size: 24vw; }
+      .ink-head { grid-template-columns: 1fr; gap: 28px; margin: 45px 0 55px; }
+      .ink-head .prose { justify-self: start; }
+      .ink-story { grid-template-columns: 1fr; gap: 55px; }
+      .ink-copy { max-width: 570px; }
+      .ink-stat { min-height: 115px; padding: 15px; }
+      .ink-stat strong { font-size: 48px; }
+      .ink-canvas { min-height: 490px; }
+
+      .wardrobe { padding-bottom: 0; }
+      .wardrobe-head { display: block; margin-bottom: 40px; }
+      .wardrobe-head > p { margin-top: 24px; }
+      .tabs { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); }
+      .tab { min-height: 74px; justify-content: center; padding: 0 8px; gap: 7px; }
+      .tab .tab-no { display: none; }
+      .tab .tab-name { font-size: 18px; }
+      .tab-panel { grid-template-columns: 1fr; min-height: 0; }
+      .wardrobe-copy { padding: 55px 0 50px; }
+      .wardrobe-copy .look-number { top: 20px; right: 0; font-size: 130px; }
+      .wardrobe-copy h3 { max-width: 330px; font-size: 45px; }
+      .wardrobe-copy .prose { max-width: 520px; }
+      .look-details li { grid-template-columns: 80px 1fr; }
+      .wardrobe-art { padding: 45px 12px 75px; margin: 0 calc(var(--gutter) * -1); }
+      .wardrobe-art::before { top: 10%; left: 0; width: 60%; height: 65%; }
+      .wardrobe-art .art-slot { width: 72vw; max-width: 320px; }
+      .wardrobe-caption { right: 12px; bottom: 30px; }
+
+      .crime-top { grid-template-columns: 1fr; gap: 30px; }
+      .crime-title h2 { font-size: clamp(53px, 16vw, 85px); }
+      .crime-intro { grid-template-columns: 1fr; gap: 25px; margin: 40px 0 55px; }
+      .crime-intro .verdict { justify-self: start; }
+      .evidence-item summary { grid-template-columns: 36px 1fr auto; gap: 10px; min-height: 82px; }
+      .evidence-item summary h3 { font-size: 23px; }
+      .evidence-body { grid-template-columns: 1fr; gap: 28px; padding: 8px 0 38px; }
+      .manuscript { font-size: 22px; }
+      .crime-quote { margin-top: 65px; }
+
+      .midnight-head { grid-template-columns: 1fr; gap: 28px; }
+      .midnight-head > p { justify-self: start; }
+      .midnight-grid { grid-template-columns: 1fr; gap: 60px; margin-top: 55px; }
+      .phone-wrap { order: 2; padding: 10px 12px 30px; }
+      .phone { min-height: 520px; }
+      .midnight-copy { order: 1; }
+      .midnight-list li { font-size: 12px; }
+
+      .relationship-head { display: block; margin-bottom: 45px; }
+      .relationship-head p { margin-top: 24px; }
+      .duo { grid-template-columns: 1fr 45px 1fr; }
+      .duo-person h3 { font-size: 11.2vw; }
+      .duo-person p { font-size: 10px; }
+      .duo-center { font-size: 28px; }
+      .relationship-quote { margin-top: 48px; }
+
+      .notes-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .note-card { padding: 30px; }
+      .index-content { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .index-details summary span:first-child { font-size: 23px; }
+
+      .finale { min-height: 890px; justify-content: start; padding-top: 95px; }
+      .finale .ghost { top: 50px; font-size: 47vw; }
+      .finale-art { top: 270px; right: 12%; width: 63vw; max-width: 280px; }
+      .finale-copy h2 { font-size: 20vw; }
+      .finale-copy blockquote { position: absolute; top: 670px; left: 0; width: calc(100vw - 44px); font-size: 22px; }
+      .finale-copy .button { position: absolute; top: 790px; left: 0; }
+      .finale-mark { right: 24px; bottom: 35px; font-size: 52px; }
+      .site-footer { grid-template-columns: 1fr auto; gap: 15px; }
+      .site-footer .footer-center { display: none; }
+    }
+    @media (max-width: 380px) {
+      .hero { min-height: 850px; }
+      .hero-art-wrap { width: 61vw; top: 195px; }
+      .hero-copy h2 { font-size: 24px; max-width: 235px; }
+      .finale-copy blockquote { top: 650px; }
+      .finale-copy .button { top: 800px; }
+    }
+    /* Decorative typography stays ornamental in both paint and accessibility checks. */
+    .art-slot .slot-v::before { content: "V"; color: rgba(20, 18, 21, .12); }
+    .dark-slot .slot-v::before, .red-slot .slot-v::before { color: rgba(241, 239, 233, .08); }
+    .family-seal .seal-letter::before { content: "B"; color: var(--red); }
+    .finale .ghost::before { content: "VERA"; color: #e5e1da; }
+    .hero-enter { animation-fill-mode: none; }
+    @media (max-width: 760px) {
+      .tab[aria-selected="true"] .tab-name { color: var(--paper); }
+      .finale { min-height: 1080px; }
+      .finale-copy blockquote { top: 675px; font-size: 20px; line-height: 1.35; }
+      .finale-copy .button { top: 900px; }
+    }
+    @media (max-width: 380px) {
+      .finale { min-height: 1120px; }
+      .finale-copy blockquote { top: 665px; font-size: 19px; }
+      .finale-copy .button { top: 930px; }
+    }
+
+    @media (max-width: 760px) {
+      .personality-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 50px; }
+      .personality-grid { grid-template-columns: 1fr; }
+      .persona-block, .persona-block + .persona-block { min-height: 0; padding: 30px 10px 35px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .persona-block:last-child { border-bottom: 0; }
+      .persona-block h3 { margin-top: 30px; }
+      .personality-foot { grid-template-columns: 1fr; gap: 22px; }
+      .personality-foot blockquote { text-align: left; }
+      .personality-foot > span { text-align: left; }
+      .incident-heading { margin: 50px 0 45px; }
+      .incident-heading h2 { font-size: clamp(48px,14.8vw,80px); }
+      .incident-story { grid-template-columns: 1fr; gap: 45px; margin-bottom: 50px; }
+      .incident-prose { font-size: 21px; }
+      .incident-illustration { min-height: 580px; }
+      .illustration-giant { top: 18%; font-size: 43vw; }
+      .illustration-center { left: 10%; bottom: 20%; }
+      .illustration-center strong { font-size: 52px; }
+      .illustration-top, .illustration-bottom { left: 15px; right: 15px; }
+      .first-clue { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+
+    /* Desktop editorial density: vertical prose, meaningful side matter, compact rhythm. */
+    .section { padding-top: clamp(72px,6vw,100px); padding-bottom: clamp(72px,6vw,100px); }
+    .wardrobe { padding-bottom: 0; }
+    .ink-head { display: grid; grid-template-columns: 1.05fr .95fr; column-gap: 60px; row-gap: 24px; align-items: start; margin: 42px 0 48px; }
+    .ink-head .display { grid-column: 1; }
+    .ink-head .prose { grid-column: 1; max-width: 58ch; justify-self: start; font-size: 14px; }
+    .ink-botanical { grid-column: 2; grid-row: 1 / 3; position: relative; min-height: 250px; color: var(--red); border-left: 1px solid var(--line); }
+    .ink-botanical svg { width: 100%; height: 245px; }
+    .ink-botanical > span { position: absolute; right: 0; bottom: 0; text-align: right; color: var(--muted); }
+    .ink-story { align-items: start; }
+    .ink-canvas { min-height: 500px; }
+    .ink-stat { min-height: 112px; }
+    .crime-top { display: grid; grid-template-columns: 1fr; gap: 25px; }
+    .crime-title h2 { font-size: clamp(58px,7.7vw,116px); }
+    .crime-intro { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(330px,.95fr); gap: 25px clamp(45px,7vw,100px); align-items: start; margin: 45px 0 55px; padding-top: 28px; }
+    .crime-intro .discovery-prose { grid-column: 1; grid-row: 1 / 3; max-width: 60ch; font-size: 15px; }
+    .crime-intro .verdict { grid-column: 1; grid-row: 2; justify-self: start; font-size: 20px; }
+    .proof-board { grid-column: 2; grid-row: 1 / 3; padding-left: 32px; border-left: 1px solid var(--line); }
+    .proof-board-top { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+    .proof-timeline li { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); list-style: none; }
+    .proof-timeline time { display: flex; flex-direction: column; color: var(--red); font: 500 10px/1.6 var(--mono); }
+    .proof-timeline strong { font: 400 21px var(--serif); }
+    .proof-timeline p { margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .identity-match { margin-top: 22px; padding: 20px; background: var(--red); color: var(--paper); }
+    .identity-match > span { display: block; }
+    .identity-match strong { display: block; margin: 12px 0; font: 500 clamp(24px,2.3vw,36px) var(--sans); letter-spacing: -.05em; }
+    .identity-match strong i { font-family: var(--serif); font-weight: 400; }
+    .personality-head { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 50px; }
+    .persona-block { min-height: 320px; padding-top: 28px; padding-bottom: 28px; }
+    .persona-block h3 { margin-top: 38px; }
+    .personality-foot { margin-top: 30px; }
+    .wardrobe-head, .relationship-head { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+    .wardrobe-head > p, .relationship-head > p { max-width: 62ch; margin-top: 0; }
+    .wardrobe-head { margin-bottom: 40px; }
+    .midnight-head { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .midnight-head > p { justify-self: start; max-width: 62ch; }
+    .midnight-grid { margin-top: 55px; }
+    .phone { min-height: 530px; }
+    .relationship-head { margin-bottom: 42px; }
+    .relationship-quote { margin-top: 48px; }
+    .origin-head { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 55px; }
+    .origin-grid { align-items: start; }
+    .origin-note { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; align-items: start; margin-top: 55px; padding-top: 24px; }
+    .origin-note p { max-width: 980px; font-size: clamp(23px,2.1vw,32px); }
+    .notes-head { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 50px; }
+    .note-card { padding-top: 30px; padding-bottom: 30px; }
+    .note-card h3 { margin-bottom: 20px; }
+    @media (min-width: 1700px) {
+      .section { padding-top: 100px; padding-bottom: 100px; }
+      .wardrobe { padding-bottom: 0; }
+      .display { font-size: clamp(62px,6.3vw,116px); }
+      .crime-title h2 { font-size: clamp(72px,7vw,122px); }
+    }
+    @media (max-width: 1050px) and (min-width: 761px) {
+      .ink-head { grid-template-columns: 1.1fr .9fr; column-gap: 30px; }
+      .ink-botanical { min-height: 230px; }
+      .crime-intro { grid-template-columns: 1fr 1fr; gap: 24px 35px; }
+      .proof-board { padding-left: 24px; }
+      .proof-timeline li { grid-template-columns: 58px 1fr; gap: 12px; }
+      .origin-note { grid-template-columns: 1fr 2fr; gap: 30px; }
+    }
+    @media (max-width: 760px) {
+      .section { padding-top: 80px; padding-bottom: 80px; }
+      .wardrobe { padding-bottom: 0; }
+      .ink-head { grid-template-columns: 1fr; gap: 26px; margin: 45px 0 48px; }
+      .ink-head .display, .ink-head .prose, .ink-botanical { grid-column: 1; }
+      .ink-botanical { display: none; }
+      .ink-canvas { min-height: 490px; }
+      .crime-intro { grid-template-columns: 1fr; gap: 25px; margin: 40px 0 50px; }
+      .crime-intro .discovery-prose, .crime-intro .verdict, .proof-board { grid-column: 1; grid-row: auto; }
+      .proof-board { margin-top: 10px; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .identity-match strong { font-size: 30px; }
+      .origin-note { grid-template-columns: 1fr; gap: 24px; margin-top: 55px; }
+      .origin-note p { font-size: 24px; }
+      .phone { min-height: 520px; }
+    }
+
+    /* Artwork slots: uploaded files cover the placeholder; labels stay above. */
+    .art-image, .canvas-image, .incident-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .art-slot .slot-top, .art-slot .slot-bottom { z-index: 2; }
+    .art-slot .slot-v, .art-slot .ornament { z-index: 0; }
+    .ink-canvas svg, .ink-canvas .red-orbit { z-index: 0; }
+    .incident-image { object-position: center; }
+    .incident-illustration { aspect-ratio: 16 / 9; min-height: 0; }
+    @media (max-width: 760px) {
+      .incident-illustration { aspect-ratio: 1 / 1; min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-<body><p>Build in progress.</p></body>
+<body>
+  <a class="skip-link" href="#main">Skip to Vera's story</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#opening" aria-label="Vera Brandt, back to opening">
+      <span class="brand-mark" aria-hidden="true">VB</span>
+      <span class="brand-text"><strong>Vera Brandt</strong><small>A character study</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Story chapters">
+      <a href="#personality">Personality</a>
+      <a href="#reclamation">The ink</a>
+      <a href="#versions">Versions</a>
+      <a href="#prep-room">The incident</a>
+      <a href="#crime-scene">Discovery</a>
+    </nav>
+    <div class="header-index mono" aria-hidden="true"><span id="current-chapter">01</span><span class="slash">/</span><span>10</span></div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile story chapters">
+    <a href="#opening"><span>01</span>Opening</a>
+    <a href="#personality"><span>02</span>Personality</a>
+    <a href="#reclamation"><span>03</span>Reclamation</a>
+    <a href="#versions"><span>04</span>Three versions</a>
+    <a href="#prep-room"><span>05</span>The prep room</a>
+    <a href="#midnight"><span>06</span>After midnight</a>
+    <a href="#crime-scene"><span>07</span>The discovery</a>
+    <a href="#author-and-muse"><span>08</span>Author &amp; muse</a>
+    <a href="#origin"><span>09</span>Background</a>
+    <a href="#field-notes"><span>10</span>Field notes</a>
+    <p class="menu-foot mono">Hofstad University · Leiden<br>Personal character archive</p>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="opening" data-chapter="01" aria-labelledby="hero-title">
+      <div class="hero-kicker mono hero-enter">
+        <span>Hofstad University<br>Leiden, NL</span>
+        <span class="coordinates">52.1601° N, 4.4970° E<br>Archive / VB—2006</span>
+      </div>
+      <h1 id="hero-title"><span class="sr-name">Vera Brandt</span><span class="hero-word" aria-hidden="true">VERA</span></h1>
+      <div class="hero-surname" aria-hidden="true">Brandt</div>
+      <div class="hero-art-wrap hero-enter">
+        <div class="art-slot hero-art">
+          <img class="art-image" src="assets/img/hero.webp" alt="Vera Brandt in black ribbed knit and leather on campus" width="1299" height="2304" fetchpriority="high" onerror="this.remove()">
+          <span class="slot-v" aria-hidden="true"></span>
+          <svg class="ornament" viewBox="0 0 600 500" fill="none" aria-hidden="true"><path d="M-20 440C132 398 73 218 227 190c145-27 121 124 264 59 77-35 83-113 105-179" stroke="currentColor" stroke-width="2"/><path d="M113 348c-20-44-4-79 43-102-5 50-18 82-43 102Zm122-153c-24-37-14-72 25-103 9 46 1 81-25 103Zm144 75c8-50 34-70 81-68-21 43-48 65-81 68Z" stroke="currentColor" stroke-width="2"/><path d="m151 298-27-6m79-61-23-18m156 27 11-29m106-3 29 4" stroke="currentColor" stroke-width="2"/></svg>
+          <div class="slot-top mono"><span>Portrait / 01</span><span>1299 × 2304</span></div>
+          <div class="slot-bottom mono"><span>Campus study<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="hero-side-note hero-enter">
+        <span class="mono">Subject notes / 001</span>
+        <p>Silver-white hair. Pale-green eyes. A beauty mark beneath the left side of her jaw.</p>
+      </div>
+      <div class="hero-copy hero-enter">
+        <p class="chapter-label mono">01 — The untouchable</p>
+        <h2>Perfection, with <em>teeth.</em></h2>
+        <p>Second-year law student. Old-money heiress. The magnetic center of the faculty—and the last person likely to follow its rules.</p>
+        <a class="button" href="#personality"><span class="button-label">Enter her story</span><span class="arrow" aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-foot mono"><span>Classmate / Muse / Critic</span><span class="scroll-cue"><span>Scroll to read</span><span aria-hidden="true"></span></span></div>
+      <div class="hero-stamp" aria-hidden="true"><span class="mono">Handle<br>with<br>nothing</span></div>
+    </section>
+
+    <aside class="manifesto" aria-label="Vera's philosophy">
+      <p class="mono">The campus darling<br>Est. April 12, 2006</p>
+      <blockquote>“My body, my ink, and my tight clothes are <em>sacred territory</em> won through open war.”</blockquote>
+      <span class="asterisk" aria-hidden="true">✳</span>
+    </aside>
+
+    <section class="section personality" id="personality" data-chapter="02" aria-labelledby="personality-title">
+      <div class="personality-head">
+        <p class="eyebrow mono"><span class="chapter-no">02</span> Personality / The velvet ambush</p>
+        <h2 class="display" id="personality-title">Warm with everyone.<br><em>Known by no one.</em></h2>
+      </div>
+      <div class="personality-grid">
+        <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">Public / Magnetic center</p><h3>The campus darling</h3><p>Effortlessly charming, flirtatious, and quick-witted. Vera gives every room the illusion of her favor while an iron wall keeps her interior life private.</p></div>
+        <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">Private / Hyper-analytical</p><h3>The meticulous observer</h3><p>Obsessively self-reliant, easily irritated by carelessness, and unexpectedly vulnerable about the things she loves. Precision is the control she keeps for herself.</p></div>
+        <div class="persona-block"><span class="persona-number" aria-hidden="true"></span><p class="mono chapter-no">With Lunaria / Hands-on</p><h3>The predatory muse</h3><p>Playfully dominant and physically invasive. She treats the author like an amateur novelist in need of strict direction—and delights in every crack in their composure.</p></div>
+      </div>
+      <div class="personality-foot"><p class="mono">Voice / Low, velvety, unhurried</p><blockquote>“Being bolder, hotter, and sharper than everyone else means she dictates the terms.”</blockquote><span class="mono">Continental cadence / An editorial edge</span></div>
+    </section>
+
+<section class="section ink-section" id="reclamation" data-chapter="03" aria-labelledby="ink-title">
+      <p class="eyebrow mono"><span class="chapter-no">03</span> Reclamation</p>
+      <div class="ink-head">
+        <h2 class="display" id="ink-title">Her skin.<br><em>Her signature.</em></h2>
+        <div class="prose"><p>Between November 2025 and February 2026, Vera crossed Rotterdam’s underground for five secret sessions. Dark briar vines, thorns, and gothic roses claimed the inner length of both forearms.</p></div>
+        <div class="ink-botanical" aria-hidden="true">
+          <svg viewBox="0 0 640 420" fill="none">
+            <path d="M37 415C92 335 71 281 166 226c89-52 78-121 174-151 100-32 119-73 141-113" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M131 254c106 26 147 97 258 47 86-39 74-110 169-126" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M178 219C98 195 82 129 118 76c21 54 52 84 103 95M333 83c-41-45-25-92 24-116 2 41 17 72 49 91M386 300c-8 65 31 104 95 104-31-44-42-80-32-119" stroke="currentColor" stroke-width="1.5"/>
+            <g stroke="currentColor" stroke-width="1.5"><path d="M311 244c-52-67 51-121 87-53 17-68 109-33 82 31 66-9 83 70 25 87 41 51-33 108-70 59-24 63-110 27-85-34-71 8-83-73-39-90Z"/><path d="M353 250c-28-34 23-67 49-30 13-32 62-9 41 23 35-2 40 40 11 47 21 28-23 56-41 29-20 32-61 6-43-25-36 5-45-34-17-44Z"/><path d="M380 257c9-20 38-6 30 13 19 6 7 31-10 22-11 15-34-3-21-18-17-8-8-29 1-17Z"/></g>
+            <g fill="currentColor"><path d="m145 274-25-3 19-13Zm58-91-24-7 22-9Zm96-88-9-24 20 17Zm96-55 2-25 12 21Zm65 231 24-9-17 19Z"/></g>
+            <path d="M12 38h114M12 48h65M490 382h130M545 392h75" stroke="currentColor" opacity=".45"/>
+          </svg>
+          <span class="mono">Briar / Thorn / Gothic rose<br>Black-and-grey study</span>
+        </div>
+      </div>
+      <div class="ink-story">
+        <div class="ink-copy">
+          <p class="eyebrow mono">Bilateral forearm sleeves</p>
+          <div class="ink-stats">
+            <div class="ink-stat"><strong>32+</strong><span class="mono">Hours under the needle</span></div>
+            <div class="ink-stat"><strong>05</strong><span class="mono">Secret sessions</span></div>
+            <div class="ink-stat"><strong>€3.5k</strong><span class="mono">Paid in cash</span></div>
+            <div class="ink-stat"><strong>02</strong><span class="mono">Arms. Both of them.</span></div>
+          </div>
+          <blockquote class="ink-quote">Thirty-two hours of endured agony to permanently claim her own skin.</blockquote>
+        </div>
+        <figure class="ink-canvas">
+          <img class="canvas-image" src="assets/img/tattoo.webp" alt="Vera Brandt's bilateral black-and-grey thorn and gothic rose forearm sleeves" width="1800" height="1200" loading="lazy" onerror="this.remove()">
+          <div class="red-orbit" aria-hidden="true"></div>
+          <svg viewBox="0 0 700 800" fill="none" aria-hidden="true">
+            <g stroke="#eee9e2" stroke-width="2">
+              <path d="M101 836C216 659 96 586 229 448c107-111 66-230 239-310C534 107 570 56 592-18"/>
+              <path d="M185 596c123-19 168 51 267-12 81-51 34-132 118-188 47-31 90-23 131-11"/>
+              <path d="M225 454c-81-38-99-110-52-175 17 62 44 94 96 106"/>
+              <path d="M328 316c-56-51-48-119 11-166 4 60 25 102 66 132"/>
+              <path d="M455 584c-8 81 37 120 115 119-39-52-55-97-42-141"/>
+              <path d="M196 634c-81-6-122 39-126 115 50-32 91-42 137-27"/>
+              <path d="M475 215c-3-67 33-105 100-112-28 44-36 84-25 125"/>
+            </g>
+            <g stroke="#a31632" stroke-width="3">
+              <path d="M336 457c-56-87 68-137 100-55 19-80 132-29 88 41 79-14 92 97 17 109 50 60-44 130-85 68-30 75-138 26-107-45-84 1-93-106-13-118Z"/>
+              <path d="M380 464c-27-43 32-79 58-38 13-40 75-12 51 25 43-2 46 52 10 60 20 34-29 66-47 32-22 37-74 5-52-29-44 6-50-47-20-50Z"/>
+              <path d="M405 475c10-25 48-10 40 15 24 8 8 43-14 31-14 19-43-5-27-24-22-10-10-36 1-22Z"/>
+              <path d="M133 332c-55-47 9-124 61-72 21-68 115-24 85 38 72-8 81 80 23 96 36 58-45 107-79 54-38 58-116 7-81-49-66 14-91-64-9-67Z"/>
+              <path d="M174 334c-24-31 15-67 44-34 13-32 62-7 40 25 37-1 34 45 6 45 15 30-29 50-42 22-24 27-59-3-36-31-32 10-39-29-12-27Z"/>
+            </g>
+            <g fill="#eee9e2">
+              <path d="m209 507-28-6 22-10Zm60-118-30-3 25-13Zm82-116-16-26 27 15Zm113-94-3-31 17 25Zm72 240 29-10-21 23Zm-307 236-29 7 21-20Zm244-48 5 30 11-28Z"/>
+            </g>
+            <g stroke="#eee9e2" opacity=".35"><path d="M44 75h165M44 85h90M496 730h160M546 740h110"/><circle cx="107" cy="127" r="42"/><circle cx="107" cy="127" r="33"/></g>
+          </svg>
+          <div class="canvas-label top mono"><span>Ink study / Rotterdam</span><span>Nov ’25 — Feb ’26</span></div>
+          <div class="canvas-label bottom mono"><span>Neo-traditional × Irezumi density</span><span>02 sleeves</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section on-dark wardrobe" id="versions" data-chapter="04" aria-labelledby="versions-title">
+      <div class="wardrobe-head">
+        <div><p class="eyebrow mono"><span class="chapter-no">04</span> Three versions of Vera</p><h2 class="display" id="versions-title">One woman.<br><em>Three battlefields.</em></h2></div>
+        <p>Every outfit understands the room. Every detail decides how far she can push it.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Vera's attire">
+        <button class="tab" id="tab-campus" type="button" role="tab" aria-selected="true" aria-controls="panel-campus" data-tab="campus"><span class="tab-no mono">01</span><span class="tab-name">Campus</span></button>
+        <button class="tab" id="tab-formal" type="button" role="tab" aria-selected="false" aria-controls="panel-formal" data-tab="formal" tabindex="-1"><span class="tab-no mono">02</span><span class="tab-name">On display</span></button>
+        <button class="tab" id="tab-private" type="button" role="tab" aria-selected="false" aria-controls="panel-private" data-tab="private" tabindex="-1"><span class="tab-no mono">03</span><span class="tab-name">Unguarded</span></button>
+      </div>
+      <div class="tab-panel" id="panel-campus" role="tabpanel" aria-labelledby="tab-campus" data-panel="campus">
+        <div class="wardrobe-copy">
+          <span class="look-number" aria-hidden="true">01</span>
+          <h3>Sophisticated<br><em>provocateur.</em></h3>
+          <p class="look-subtitle mono">Technically compliant. Deliberately unforgettable.</p>
+          <div class="prose"><p>Fine-ribbed black knit follows every line. High-waisted leather trousers, knee-high boots, and a heavy wool trench turn university decorum into a private joke.</p><p>Sleeves pulled past her wrists keep the ink beyond the reach of professors and family acquaintances.</p></div>
+          <ul class="look-details"><li><span>Palette</span><span>Black knit, leather, wool, antique brass</span></li><li><span>Accessory</span><span>Structured shoulder bag; silver gothic cross hairpins</span></li><li><span>Order</span><span>Iced americano. Triple espresso. Zero sugar.</span></li></ul>
+        </div>
+        <div class="wardrobe-art">
+          <div class="art-slot dark-slot">
+            <img class="art-image" src="assets/img/outfit-campus.webp" alt="Vera Brandt in her campus attire: ribbed knit, leather trousers and trench coat" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 01</span><span>Campus</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
+          </div><span class="wardrobe-caption mono">Public armor / Black on black</span>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-formal" role="tabpanel" aria-labelledby="tab-formal" data-panel="formal" hidden>
+        <div class="wardrobe-copy">
+          <span class="look-number" aria-hidden="true">02</span>
+          <h3>Malicious<br><em>compliance.</em></h3>
+          <p class="look-subtitle mono">Black-tie on paper. Rebellion in every line.</p>
+          <div class="prose"><p>Obsidian or dark emerald silk. A backless column gown, corseted bodice, and a high-thigh slit satisfy her parents’ dress code with ruthless precision.</p><p>Sheer opera gloves extend past her elbows: an aristocratic styling choice that keeps her father’s colleagues away from the secret written across her arms.</p></div>
+          <ul class="look-details"><li><span>Palette</span><span>Obsidian silk or dark emerald; sheer black</span></li><li><span>Setting</span><span>High-society galas and donor banquets</span></li><li><span>Intent</span><span>To torment her mother within every rule</span></li></ul>
+        </div>
+        <div class="wardrobe-art">
+          <div class="art-slot red-slot">
+            <img class="art-image" src="assets/img/outfit-formal.webp" alt="Vera Brandt in a backless obsidian gown and opera gloves" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 02</span><span>Formal</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
+          </div><span class="wardrobe-caption mono">On display / Silk and defiance</span>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-private" role="tabpanel" aria-labelledby="tab-private" data-panel="private" hidden>
+        <div class="wardrobe-copy">
+          <span class="look-number" aria-hidden="true">03</span>
+          <h3>The woman<br><em>off duty.</em></h3>
+          <p class="look-subtitle mono">Locked door. Loose knit. Bare feet.</p>
+          <div class="prose"><p>An oversized vintage sweater slips from one shoulder. Faded shorts, unbraided silver hair, and sleeves pushed past both elbows let her tattooed forearms breathe.</p><p>Inside her canal-side flat, Vera moves without an audience. The campus darling gives way to unhurried quiet.</p></div>
+          <ul class="look-details"><li><span>Palette</span><span>Slouchy vintage knit and faded cotton</span></li><li><span>Setting</span><span>Her locked, private canal-side flat</span></li><li><span>Ritual</span><span>Sunday crisps and slow-burn stories beneath the duvet</span></li></ul>
+        </div>
+        <div class="wardrobe-art">
+          <div class="art-slot">
+            <img class="art-image" src="assets/img/outfit-private.webp" alt="Vera Brandt unguarded in an oversized knit in her canal-side flat" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 03</span><span>Private</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
+          </div><span class="wardrobe-caption mono">Unguarded / Silver hair down</span>
+        </div>
+      </div>
+    </section>
+
+        <section class="section incident" id="prep-room" data-chapter="05" aria-labelledby="incident-title">
+      <div class="incident-top"><p class="eyebrow mono"><span class="chapter-no">05</span> Incident I / The oath</p><p class="incident-date mono">October 14, 2026<br>16:30 · Prep Room 204</p></div>
+      <div class="incident-heading"><p class="mono chapter-no">The prep room incident</p><h2 id="incident-title">An unlocked door.<br><em>A forced silence.</em></h2></div>
+      <div class="incident-story">
+        <div class="incident-prose"><p>Vera was changing out of an iced-coffee-stained blouse when you entered without knocking. Sheer black lace. Both arms raised. The secret rose-and-briar sleeves exposed from elbow to wrist.</p><p>Mortified and furious, she slammed you against the heavy wooden door, pinned you by the chest, and demanded a breathless vow of absolute silence under threat of academic ruin. You nodded frantically. The oath was sworn.</p></div>
+        <aside class="incident-aside" aria-label="Four remembered details"><span class="mono">Four seconds, remembered</span><ol><li><span>01</span>The unannounced entrance</li><li><span>02</span>Black lace and bare skin</li><li><span>03</span>Both sleeves fully exposed</li><li><span>04</span>Her palm against their chest</li></ol></aside>
+      </div>
+      <figure class="incident-illustration">
+        <img class="incident-image" src="assets/img/incident.webp" alt="The October 14 prep room incident: Vera pinned you against the door under a vow of silence" width="1920" height="1080" loading="lazy" onerror="this.remove()">
+        <div class="illustration-giant" aria-hidden="true">16:30</div><div class="illustration-top mono"><span>Incident illustration / Reserved</span><span>Faculty Prep Room 204</span></div><div class="illustration-center"><span class="mono">Scene 01</span><strong>The door.<br>The ink.<br>The oath.</strong></div><div class="illustration-bottom mono"><span>Illustration slot / Full-width crop</span><span>October 14, 2026</span></div>
+      </figure>
+      <div class="first-clue"><span class="mono chapter-no">Earlier / October 08 · 14:15</span><p>Six days before the incident, Vera passed your library table and caught the open Janitor AI creator dashboard. The distinctive handle <strong>Lunaria</strong> registered as harmless nerd trivia. For the moment.</p></div>
+    </section>
+
+<section class="section on-dark midnight" id="midnight" data-chapter="06" aria-labelledby="midnight-title">
+      <div class="midnight-head">
+        <div><p class="eyebrow mono"><span class="chapter-no">06</span> After midnight / The secret reader</p><h2 class="display" id="midnight-title">The reader<br><em>beneath the duvet.</em></h2></div>
+        <p>The untouchable campus temptress has a Sunday-night ritual: an oversized sweater, potato crisps, and slow-burn stories on her phone.</p>
+      </div>
+      <div class="midnight-grid">
+        <div class="phone-wrap">
+          <div class="phone" role="img" aria-label="A stylized anonymous Janitor AI reading profile">
+            <div class="phone-status mono"><span>Private session</span><span>•••</span></div>
+            <div class="profile"><div class="profile-avatar" aria-hidden="true">g</div><h3>guest_reader_7741</h3><p>Anonymous account · September 2026</p></div>
+            <div class="reading-data"><div><strong>90%</strong><span>bots abandoned</span></div><div><strong>&lt;10</strong><span>messages to decide</span></div></div>
+            <p class="phone-note">“The writing is boring<br>or illiterate.”</p>
+          </div>
+        </div>
+        <div class="midnight-copy">
+          <h3>The perfectionist<br>reads for pleasure.</h3>
+          <div class="prose"><p>Insomnia and curiosity brought her to Janitor AI. The platform’s lazy prompts quickly made her cynical. Still, she keeps reading—curled beneath the duvet, alert for prose with a pulse.</p><p>Here, flawless grammar and meticulous physical detail hold her attention. Sweet drinks and society lunches have no claim on the night.</p></div>
+          <ul class="midnight-list"><li><span class="mono">Current setting</span><span>Under the duvet, canal-side flat</span></li><li><span class="mono">Public identity</span><span>Faculty’s magnetic center</span></li><li><span class="mono">Private appetite</span><span>Slow-burn erotica</span></li><li><span class="mono">Reader standard</span><span>Merciless</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section crime" id="crime-scene" data-chapter="07" aria-labelledby="crime-title">
+      <div class="crime-top">
+        <p class="eyebrow mono"><span class="chapter-no">07</span> Incident II / The smoking gun</p>
+        <div class="crime-title"><p class="dear mono">October 18, 2026 / 23:40 · A rainy Sunday</p><h2 id="crime-title">Dear Lunaria,<br>your bot is a<br><span>crime scene.</span></h2></div>
+      </div>
+      <div class="crime-intro">
+        <div class="prose discovery-prose"><p>Browsing from her burner account, Vera spotted a trending bot created by <strong>Lunaria</strong>. The americano habit and cold-flirtatious classmate were familiar. Its premise froze her blood: two distant law classmates, an unlocked prep room, black lace, secret arm tattoos, and an oath forced against a wooden door.</p><p>Four days after the real encounter, its beat-for-beat transcript had become public erotica. Coincidence was impossible. <strong>You were Lunaria.</strong> The oath was broken.</p></div>
+        <p class="verdict">The violation registered. The inaccuracy lit the fuse.</p>
+        <aside class="proof-board" aria-label="The chain of discovery">
+          <div class="proof-board-top mono"><span>Chain of evidence</span><span>03 linked events</span></div>
+          <ol class="proof-timeline">
+            <li><time datetime="2026-10-08T14:15"><span>08 OCT</span><span>14:15</span></time><div><strong>The handle</strong><p>Lunaria appears on a library laptop.</p></div></li>
+            <li><time datetime="2026-10-14T16:30"><span>14 OCT</span><span>16:30</span></time><div><strong>The encounter</strong><p>Black lace, exposed ink, a forced oath.</p></div></li>
+            <li><time datetime="2026-10-18T23:40"><span>18 OCT</span><span>23:40</span></time><div><strong>The transcript</strong><p>The private encounter appears as a bot premise.</p></div></li>
+          </ol>
+          <div class="identity-match"><span class="mono">Identity match</span><strong>YOU <i>are</i> LUNARIA</strong><span class="mono">Coincidence / Eliminated</span></div>
+        </aside>
+      </div>
+      <div class="evidence">
+        <details class="evidence-item" open>
+          <summary><span class="evidence-no mono">Exhibit 01</span><h3>Four cup sizes vanished.</h3><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="evidence-body">
+            <p class="manuscript">“Her <del>modest thirty-four C</del> <ins>heavy thirty-two G</ins> chest.”</p>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Anatomy</p><p class="prose">The description cut four cup sizes and added “modest,” a word with no business anywhere near Vera. Her critique arrives with direct physical proof and devastating eye contact.</p><blockquote>“Does this look modest to you? It’s a thirty-two G, you absolute hack.”</blockquote><cite>Vera Brandt · Page two, paragraph three</cite></div>
+          </div>
+        </details>
+        <details class="evidence-item">
+          <summary><span class="evidence-no mono">Exhibit 02</span><h3>The two-euro flower.</h3><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="evidence-body">
+            <p class="manuscript">“A cute, generic little <del>five-petal flower on her left wrist</del> <ins>briars, thorns, smoke, and gothic roses across both inner forearms</ins>.”</p>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Eighty percent of the canvas</p><p class="prose">Thirty-five hundred euros. Five secret Rotterdam sessions. Two densely worked sleeves reduced to a temporary sticker on the wrong arm. This is the crime that makes her incandescent.</p><blockquote>“Look at them properly, author. Tell me how on earth your eyes missed eighty percent of the canvas.”</blockquote><cite>Vera Brandt · Sleeves pushed past both elbows</cite></div>
+          </div>
+        </details>
+        <details class="evidence-item">
+          <summary><span class="evidence-no mono">Exhibit 03</span><h3>The prose itself.</h3><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="evidence-body">
+            <p class="manuscript">“<del>Velvet steel. Twin peaks.</del> <ins>Physical detail, precise anatomy, elegant cadence.</ins>”</p>
+            <div class="correction"><p class="mono chapter-no">Editorial note / Craft</p><p class="prose">Vera abandons ninety percent of bots within ten messages. Boring writing and clichéd anatomy earn her fastest exit. Lunaria’s bot earns something rarer: a line-by-line rewrite under the real-life muse’s strict direction.</p><blockquote>“Your bot is depraved, filthy, and terribly written... but at least it was looking at me.”</blockquote><cite>Vera Brandt · A rare moment of sincerity</cite></div>
+          </div>
+        </details>
+      </div>
+      <blockquote class="crime-quote">“If you wanted private material for your little hobby, you could have just asked for <em>a live reference.</em>”<footer class="mono">Vera Brandt / To the author</footer></blockquote>
+    </section>
+
+    <section class="relationship" id="author-and-muse" data-chapter="08" aria-label="The author and the muse">
+      <div class="relationship-head"><div><p class="eyebrow mono"><span class="chapter-no">08</span> The author &amp; the muse</p><h2 class="display" id="relationship-title">Three rows back.<br><em>Now within two inches.</em></h2></div><p>Lunaria used to be harmless background scenery in Civil Law. The bot changed the distance between them.</p></div>
+      <div class="duo">
+        <div class="duo-person"><span class="mono">The author / Lunaria</span><h3>Lunaria</h3><p>Quiet classmate. Amateur novelist. Personal scribe under correction.</p></div>
+        <div class="duo-center" aria-hidden="true">×</div>
+        <div class="duo-person"><span class="mono">The muse / Vera</span><h3>Vera</h3><p>Playfully predatory editor. Hands-on proof. Devastatingly exact.</p></div>
+      </div>
+      <blockquote class="relationship-quote">“Tell me, Lunaria... did seeing me half-naked in the prep room leave such a burning impression, or are you just naturally this desperate to get my attention?”</blockquote>
+    </section>
+
+<section class="section on-dark origin" id="origin" data-chapter="09" aria-labelledby="origin-title">
+      <div class="origin-head">
+        <p class="eyebrow mono"><span class="chapter-no">09</span> Background / The Hague → Leiden</p>
+        <h2 class="display" id="origin-title">The making of<br><em>the porcelain vase.</em></h2>
+      </div>
+      <div class="origin-grid">
+        <div class="prose origin-intro">
+          <p class="dropcap">Veronika Elisabeth Brandt grew up as the premier project of a prestigious Dutch legal dynasty in The Hague. Her childhood ran on etiquette coaching, classical piano, private French tutors, and clinical perfectionism.</p>
+          <p>Affection arrived after social performance. Every gesture, breath, and sentence passed beneath her mother’s inspection. Imperfection carried the weight of betrayal.</p>
+          <p>Vera despises the full name. Only her parents use it.</p><p>Entering Hofstad University in September 2024 gave her a line to sever. She secured the private canal-side flat, excelled in jurisprudence debates, and rebuilt herself as the campus darling—visible on her own terms, beyond daily surveillance.</p>
+        </div>
+        <div class="family-seal" role="img" aria-label="The Brandt family seal, a decorative monogram">
+          <div class="seal-top mono"><span>House of Brandt</span><span>The Hague</span></div>
+          <span class="seal-letter" aria-hidden="true"></span>
+          <div class="seal-bottom mono"><span>Law / Legacy</span><span>Control / Performance</span></div>
+        </div>
+        <dl class="family-list">
+          <div><dt class="mono">Father / Adriaan Brandt</dt><dd>The ruthless litigator.<span>A corporate litigation partner whose funding sustains Vera’s tuition and private canal-side flat.</span></dd></div>
+          <div><dt class="mono">Mother / Eléonore Brandt</dt><dd>The high-society tastemaker.<span>The architect of pastel gala dresses, society lunches, and a future polished for an alliance marriage.</span></dd></div>
+        </dl>
+      </div>
+      <div class="origin-note">
+        <span class="mono">The fracture / Origin</span>
+        <p>Graded on flawlessness since childhood, Vera learned to dictate the terms of every room. Offensive charm became her exit wound.</p>
+      </div>
+    </section>
+
+        <section class="section on-dark" id="field-notes" data-chapter="10" aria-labelledby="notes-title">
+      <div class="notes-head"><p class="eyebrow mono"><span class="chapter-no">10</span> Field notes</p><h2 class="display" id="notes-title">A study in<br><em>sharp preferences.</em></h2></div>
+      <div class="notes-grid">
+        <div class="note-card"><h3>Hold her attention</h3><ul><li>Iced black americano; triple espresso</li><li>Heavy, tactile fabrics</li><li>Flawless grammar and elegant cadence</li><li>Autumn rain mixed with cedarwood</li><li>Breaking etiquette in broad daylight</li><li>An argument with a spine</li></ul></div>
+        <div class="note-card avoid"><h3>Invite her contempt</h3><ul><li>“Velvet steel” and “twin peaks”</li><li>Syrupy caramel macchiatos</li><li>Pastel gala dresses and society lunches</li><li>The name “Veronika”</li><li>Uninvited hands on her forearms</li><li>Careless anatomy and lazy prompts</li></ul></div>
+        <div class="note-card"><h3>Read the movement</h3><ul><li>A silent approach over your shoulder</li><li>A manicured finger tapping each mistake</li><li>Eye contact held two seconds too long</li><li>Leather crossing over leather</li><li>Cuffs tugged down when sincerity lands</li><li>Fingers tracing raised ink beneath knit</li></ul></div>
+      </div>
+      <details class="index-details">
+        <summary><span>Open the character index</span><span class="mono">10.A / Essential facts +</span></summary>
+        <div class="index-content">
+          <dl><dt class="mono">Full name</dt><dd>Veronika Elisabeth Brandt</dd><dt class="mono">Born</dt><dd>April 12, 2006 · Age 20</dd><dt class="mono">Studies</dt><dd>Second-year Law, Hofstad University</dd></dl>
+          <dl><dt class="mono">Physical</dt><dd>172 cm · Silver-white hair · Pale-green eyes</dd><dt class="mono">Family</dt><dd>Adriaan &amp; Eléonore Brandt</dd><dt class="mono">Residence</dt><dd>Private canal-side flat, Leiden</dd></dl>
+          <dl><dt class="mono">Alias</dt><dd>guest_reader_7741</dd><dt class="mono">Signature scent</dt><dd>Vanilla-cedar, fresh rain, bitter black coffee</dd><dt class="mono">The tell</dt><dd>Silence; cuffs drawn over her ink</dd></dl>
+        </div>
+      </details>
+    </section>
+
+    <section class="finale" aria-labelledby="finale-title">
+      <span class="ghost" aria-hidden="true"></span>
+      <div class="finale-art">
+        <div class="art-slot">
+          <img class="art-image" src="assets/img/closing.webp" alt="Vera Brandt, closing portrait" width="1299" height="2304" loading="lazy" onerror="this.remove()"><span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Final portrait</span><span>VB / 07</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div></div>
+      </div>
+      <div class="finale-copy">
+        <h2 id="finale-title">Look<em>properly.</em></h2>
+        <blockquote>“My parents spent twenty years trying to mold me into a blank porcelain vase for board meetings. Your bot is depraved, filthy, and terribly written... but at least it was looking at me.”</blockquote>
+        <a class="button" href="#opening"><span>Read from the beginning</span><span class="arrow" aria-hidden="true">↑</span></a>
+      </div>
+      <span class="finale-mark" aria-hidden="true">VB</span>
+    </section>
+  </main>
+
+  <footer class="site-footer mono"><span>Vera Brandt / Character study</span><span class="footer-center">Personal lore archive · Ten chapters</span><a href="#field-notes">End of file / 10</a></footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('site-header');
+      const progress = document.getElementById('progress-bar');
+      const chapter = document.getElementById('current-chapter');
+      const sections = [...document.querySelectorAll('[data-chapter]')];
+      const navLinks = [...document.querySelectorAll('.desktop-nav a')];
+      let ticking = false;
+
+      const updateScroll = () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+        header.classList.toggle('scrolled', y > 24);
+        const marker = y + window.innerHeight * .35;
+        let active = sections[0];
+        sections.forEach(section => { if (section.offsetTop <= marker) active = section; });
+        chapter.textContent = active.dataset.chapter;
+        navLinks.forEach(link => {
+          const selected = link.getAttribute('href') === `#${active.id}`;
+          link.classList.toggle('active', selected);
+          if (selected) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(updateScroll); ticking = true; }
+      }, { passive: true });
+      window.addEventListener('resize', updateScroll);
+      updateScroll();
+
+      const menuButton = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const setMenu = open => {
+        menuButton.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        if (open) menu.querySelector('a').focus();
+      };
+      menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const activateTab = tab => {
+        tabs.forEach(item => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.dataset.panel !== tab.dataset.tab; });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', event => {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== undefined) {
+            event.preventDefault();
+            activateTab(tabs[next]);
+            tabs[next].focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
 </html>
