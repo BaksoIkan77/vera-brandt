@@ -902,13 +902,15 @@
     .notes-head { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 50px; }
     .note-card { padding-top: 30px; padding-bottom: 30px; }
     .note-card h3 { margin-bottom: 20px; }
+    @media (min-width: 761px) {
+      .wardrobe { padding-bottom: 90px; }
+    }
     @media (min-width: 1700px) {
       .section { padding-top: 100px; padding-bottom: 100px; }
-      .wardrobe { padding-bottom: 0; }
+      .wardrobe { padding-bottom: 100px; }
       .display { font-size: clamp(62px,6.3vw,116px); }
       .crime-title h2 { font-size: clamp(72px,7vw,122px); }
-    }
-    @media (max-width: 1050px) and (min-width: 761px) {
+    }    @media (max-width: 1050px) and (min-width: 761px) {
       .ink-head { grid-template-columns: 1.1fr .9fr; column-gap: 30px; }
       .ink-botanical { min-height: 230px; }
       .crime-intro { grid-template-columns: 1fr 1fr; gap: 24px 35px; }
@@ -950,8 +952,7 @@
       .incident-illustration { aspect-ratio: 1 / 1; min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
