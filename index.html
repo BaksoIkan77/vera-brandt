@@ -971,6 +971,17 @@
       .museum-rules li { padding: 22px 24px; }
       .museum-quote { padding: 26px 24px; font-size: 23px; text-align: left; }
     }
+
+    /* Uploaded artwork replaces the reserved-slot chrome.
+       Labels stay in the DOM so a missing image still shows a usable placeholder. */
+    .art-slot:has(.art-image) .slot-top,
+    .art-slot:has(.art-image) .slot-bottom,
+    .art-slot:has(.art-image) .slot-v { display: none; }
+    .incident-illustration:has(.incident-image) .illustration-top,
+    .incident-illustration:has(.incident-image) .illustration-bottom,
+    .incident-illustration:has(.incident-image) .illustration-center,
+    .incident-illustration:has(.incident-image) .illustration-giant { display: none; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -1098,7 +1109,7 @@
           <blockquote class="ink-quote">Thirty-two hours of endured agony to permanently claim her own skin.</blockquote>
         </div>
         <figure class="ink-canvas">
-          <img class="canvas-image" src="assets/img/tattoo.webp" alt="Vera Brandt's bilateral black-and-grey thorn and gothic rose forearm sleeves" width="1800" height="1200" loading="lazy" onerror="this.remove()">
+          <img class="canvas-image" src="assets/img/tattoo.webp" alt="Vera Brandt's bilateral black-and-grey thorn and gothic rose forearm sleeves" width="1800" height="1200" onerror="this.remove()">
           <div class="red-orbit" aria-hidden="true"></div>
           <svg viewBox="0 0 700 800" fill="none" aria-hidden="true">
             <g stroke="#eee9e2" stroke-width="2">
@@ -1148,7 +1159,7 @@
         </div>
         <div class="wardrobe-art">
           <div class="art-slot dark-slot">
-            <img class="art-image" src="assets/img/outfit-campus.webp" alt="Vera Brandt in her campus attire: ribbed knit, leather trousers and trench coat" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <img class="art-image" src="assets/img/outfit-campus.webp" alt="Vera Brandt in her campus attire: ribbed knit, leather trousers and trench coat" width="1299" height="2304" onerror="this.remove()">
             <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 01</span><span>Campus</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
           </div><span class="wardrobe-caption mono">Public armor / Black on black</span>
         </div>
@@ -1163,7 +1174,7 @@
         </div>
         <div class="wardrobe-art">
           <div class="art-slot red-slot">
-            <img class="art-image" src="assets/img/outfit-formal.webp" alt="Vera Brandt in a backless obsidian gown and opera gloves" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <img class="art-image" src="assets/img/outfit-formal.webp" alt="Vera Brandt in a backless obsidian gown and opera gloves" width="1299" height="2304" onerror="this.remove()">
             <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 02</span><span>Formal</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
           </div><span class="wardrobe-caption mono">On display / Silk and defiance</span>
         </div>
@@ -1178,7 +1189,7 @@
         </div>
         <div class="wardrobe-art">
           <div class="art-slot">
-            <img class="art-image" src="assets/img/outfit-private.webp" alt="Vera Brandt unguarded in an oversized knit in her canal-side flat" width="1299" height="2304" loading="lazy" onerror="this.remove()">
+            <img class="art-image" src="assets/img/outfit-private.webp" alt="Vera Brandt unguarded in an oversized knit in her canal-side flat" width="1299" height="2304" onerror="this.remove()">
             <span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Look / 03</span><span>Private</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div>
           </div><span class="wardrobe-caption mono">Unguarded / Silver hair down</span>
         </div>
@@ -1193,7 +1204,7 @@
         <aside class="incident-aside" aria-label="Four remembered details"><span class="mono">Four seconds, remembered</span><ol><li><span>01</span>The unannounced entrance</li><li><span>02</span>Black lace and bare skin</li><li><span>03</span>Both sleeves fully exposed</li><li><span>04</span>Her palm against their chest</li></ol></aside>
       </div>
       <figure class="incident-illustration">
-        <img class="incident-image" src="assets/img/incident.webp" alt="The October 14 prep room incident: Vera pinned you against the door under a vow of silence" width="1920" height="1080" loading="lazy" onerror="this.remove()">
+        <img class="incident-image" src="assets/img/incident.webp" alt="The October 14 prep room incident: Vera pinned you against the door under a vow of silence" width="1920" height="1080" onerror="this.remove()">
         <div class="illustration-giant" aria-hidden="true">16:30</div><div class="illustration-top mono"><span>Incident illustration / Reserved</span><span>Faculty Prep Room 204</span></div><div class="illustration-center"><span class="mono">Scene 01</span><strong>The door.<br>The ink.<br>The oath.</strong></div><div class="illustration-bottom mono"><span>Illustration slot / Full-width crop</span><span>October 14, 2026</span></div>
       </figure>
       <div class="first-clue"><span class="mono chapter-no">Earlier / October 08 · 14:15</span><p>Six days before the incident, Vera passed your library table and caught the open Janitor AI creator dashboard. The distinctive handle <strong>Lunaria</strong> registered as harmless nerd trivia. For the moment.</p></div>
@@ -1323,7 +1334,7 @@
       <span class="ghost" aria-hidden="true"></span>
       <div class="finale-art">
         <div class="art-slot">
-          <img class="art-image" src="assets/img/closing.webp" alt="Vera Brandt, closing portrait" width="1299" height="2304" loading="lazy" onerror="this.remove()"><span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Final portrait</span><span>VB / 07</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div></div>
+          <img class="art-image" src="assets/img/closing.webp" alt="Vera Brandt, closing portrait" width="1299" height="2304" onerror="this.remove()"><span class="slot-v" aria-hidden="true"></span><div class="slot-top mono"><span>Final portrait</span><span>VB / 07</span></div><div class="slot-bottom mono"><span>1299 × 2304<br>Image reserved</span><span class="slot-cross" aria-hidden="true"></span></div></div>
       </div>
       <div class="finale-copy">
         <h2 id="finale-title">Look<em>properly.</em></h2>
